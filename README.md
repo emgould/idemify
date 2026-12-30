@@ -6,13 +6,15 @@
 
 **The Open Resource Coordination Standard**
 
+[![Latest release including prereleases](https://img.shields.io/github/v/release/emgould/idemify?include_prereleases)](https://github.com/emgould/idemify/releases)
+[![SDKs for Python, TypeScript, Rust and Go](https://img.shields.io/badge/SDKs-Python%20%C2%B7%20TypeScript%20%C2%B7%20Rust%20%C2%B7%20Go-blue)](sdk/README.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 [![Checks](https://github.com/emgould/idemify/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/check.yml)
 [![Coordination demos](https://github.com/emgould/idemify/actions/workflows/coordination-demos.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/coordination-demos.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/emgould/idemify/badge)](https://scorecard.dev/viewer/?uri=github.com/emgould/idemify)
 [![CodeQL](https://github.com/emgould/idemify/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/emgould/idemify/badge)](https://scorecard.dev/viewer/?uri=github.com/emgould/idemify)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19093/badge)](https://www.bestpractices.dev/projects/19093)
-[![Platform agnostic](https://img.shields.io/badge/platform-agnostic-blue.svg)](#idemify)
 
 **Identify. Authorize. Coordinate.**
 
