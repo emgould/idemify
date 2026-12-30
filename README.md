@@ -4,6 +4,8 @@
 
 # Idemify
 
+**[idemify.org](https://idemify.org/)** · [Get started](#try-it-locally) · [Contribute](#help-shape-idemify) · [View releases](https://github.com/emgould/idemify/releases)
+
 **The Open Resource Coordination Standard**
 
 [![Latest release including prereleases](https://img.shields.io/github/v/release/emgould/idemify?include_prereleases)](https://github.com/emgould/idemify/releases)
@@ -151,7 +153,13 @@ This example runs locally with synthetic values. It does not access Google Calen
 
 ## Help shape Idemify
 
-[Eric Gould](https://github.com/emgould) founded Idemify and serves as its [Founding Steward](GOVERNANCE.md).
+Start with the [contribution guide](CONTRIBUTING.md) or [browse open issues](https://github.com/emgould/idemify/issues). You can help without writing code.
+
+- **Report a bug or share a use case.** [Open an issue](https://github.com/emgould/idemify/issues/new) with a small example, what you expected and what happened. Use synthetic data. [Report security concerns privately](SECURITY.md).
+- **Fix a bug, improve the docs or add a test.** Fork the repository, make the change on a branch and open a pull request. Routine fixes can go straight to review.
+- **Propose a change to the standard.** [Start a discussion in an issue](https://github.com/emgould/idemify/issues/new) before changing shared rules, top-level taxonomies, existing identifiers or governance. Explain which clients would be affected.
+
+### Contribute to the registry and SDKs
 
 **What resource should two independent tools be able to recognize?** Start with a real example of how each tool refers to it. Use synthetic data when sharing examples.
 
@@ -159,6 +167,8 @@ This example runs locally with synthetic values. It does not access Google Calen
 - [Propose a definition](registry/CONTRIBUTING.md) and include cases that should produce the same key and cases that must stay distinct.
 - [Test an SDK](sdk/README.md) against the shared examples and report any differences across languages.
 - [Review the provider requirements](specifications/PROVIDER-CONFORMANCE.md) and suggest how to test contention, expiry, or recovery after a failure.
+
+[Eric Gould](https://github.com/emgould) founded Idemify and serves as its [Founding Steward](GOVERNANCE.md).
 
 Idemify is designed to be vendor-neutral. The code, registry and specifications are [MIT licensed](LICENSE). See the [release checklist](LAUNCH.md) for open work.
 
