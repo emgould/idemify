@@ -1,3 +1,4 @@
+import {strictJSON} from "./strict-json.js";
 import {readFileSync, readdirSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
@@ -30,3 +31,13 @@ for(const c of JSON.parse(readFileSync(new URL("conformance/snapshot-json.json",
 assert.throws(()=>Registry.fromJSON("{}"),e=>e instanceof RisError&&e.code==="invalid_snapshot");
 assert.throws(()=>registry.definition("unknown",null,"item"),e=>e instanceof RisError&&e.code==="unknown_definition");
 assert.throws(()=>registry.identify("file","google.com","item",{}),e=>e instanceof RisError&&e.code==="invalid_attributes");
+
+const escaped = String.raw`[{"a\"b" : "},]\"\\😀"}, {"a\"b": -1.25e+2}, null, true]`;
+assert.deepEqual(strictJSON(escaped), JSON.parse(escaped));
+assert.throws(() => strictJSON('{"a":1,"\\u0061":2}'), /duplicate key/);
+assert.throws(() => strictJSON('["\\ud800"]'), /unpaired surrogate/);
+assert.throws(() => strictJSON('{"\\udfff":true}'), /unpaired surrogate/);
+assert.throws(() => strictJSON('"\\q"'), SyntaxError);
+const nested = (n: number) => "[".repeat(n) + "0" + "]".repeat(n);
+assert.doesNotThrow(() => strictJSON(nested(64)));
+assert.throws(() => strictJSON(nested(65)), /nesting limit/);

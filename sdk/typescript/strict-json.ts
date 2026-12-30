@@ -1,30 +1,38 @@
-// Use the native JSON parser for syntax; inspect tokens before duplicate keys disappear.
-export function strictJSON(data:string):any {
- const result=JSON.parse(data);
- const tokens=data.match(/"(?:\\.|[^"\\])*"|[{}\[\]:,]|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/g)??[];
- let i=0;
- function string(token:string):string {
-  const s=JSON.parse(token) as string;
-  for(let j=0;j<s.length;j++){
-   const c=s.charCodeAt(j);
-   if(c>=0xD800&&c<=0xDBFF){const n=s.charCodeAt(++j);if(!(n>=0xDC00&&n<=0xDFFF))throw Error("unpaired surrogate");}
-   else if(c>=0xDC00&&c<=0xDFFF)throw Error("unpaired surrogate");
+// Native parsing validates syntax. Walk the original text to catch duplicate
+// keys (including escaped spellings) before relying on the resulting object.
+export function strictJSON(data: string): any {
+  const result = JSON.parse(data);
+  const scopes: (Set<string> | null)[] = [];
+  let i = 0;
+  while (i < data.length) {
+    const c = data[i++];
+    if (c === "}" || c === "]") {
+      scopes.pop();
+      continue;
+    }
+    if (" \n\r\t,:".includes(c)) continue;
+    if (scopes.length > 64) throw Error("JSON nesting limit");
+    if (c === "{") scopes.push(new Set());
+    else if (c === "[") scopes.push(null);
+    else if (c === '"') {
+      const start = i - 1;
+      // Syntax is valid, so every escape and closing quote is present.
+      while (data[i] !== '"') {
+        if (data[i] === "\\") i++;
+        i++;
+      }
+      const s: string = JSON.parse(data.slice(start, ++i));
+      for (const ch of s) {
+        const code = ch.codePointAt(0)!;
+        if (code >= 0xd800 && code <= 0xdfff) throw Error("unpaired surrogate");
+      }
+      while (i < data.length && " \n\r\t".includes(data[i])) i++;
+      if (data[i] === ":") {
+        const keys = scopes[scopes.length - 1]!;
+        if (keys.has(s)) throw Error("duplicate key");
+        keys.add(s);
+      }
+    }
   }
-  return s;
- }
- function value(depth:number):void {
-  if(depth>64)throw Error("JSON nesting limit");
-  const t=tokens[i++];
-  if(t==="{"){
-   const seen=new Set<string>();
-   if(tokens[i]!=="}")while(true){
-    const k=string(tokens[i++]);if(seen.has(k))throw Error("duplicate key");seen.add(k);i++;value(depth+1);
-    if(tokens[i]!==",")break;i++;
-   }
-   i++;
-  }else if(t==="["){
-   if(tokens[i]!=="]")while(true){value(depth+1);if(tokens[i]!==",")break;i++;}i++;
-  }else if(t.startsWith('"'))string(t);
- }
- value(0);return result;
+  return result;
 }

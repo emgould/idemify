@@ -9,7 +9,7 @@ license = "MIT"
 anyhow = "1"
 axum = "0.8"
 base64 = "0.22"
-chrono = "0.4"
+jiff = { version = "0.2", default-features = false, features = ["std"] }
 hex = "0.4"
 hmac = "0.12"
 reqwest = { version = "0.12", default-features = false, features = ["json"] }
