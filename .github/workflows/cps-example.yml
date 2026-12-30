@@ -25,7 +25,7 @@ jobs:
       - name: Test Phanify handoff against the running CPS server and simulated MCP agent
         working-directory: .
         run: |
-          python -m pip install ./sdk/python ./tools/registry -r examples/phanify/requirements.txt
+          bash tools/ci/install.sh sdk registry phanify
           idemify registry export --output registry.json
           python examples/phanify/drive.py --agent Fixture --file-id abc --name demo.txt
           RUN_CPS_SERVER=1 python examples/phanify/test_drive.py -v

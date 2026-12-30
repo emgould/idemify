@@ -13,6 +13,7 @@ on:
       - .github/workflows/coordination-demos.yml
       - registry/**
       - conformance/resource-identification/**
+      - tools/ci/**
       - tools/registry/**
       - assets/logo.svg
       - assets/idemify.mp4
@@ -44,7 +45,7 @@ jobs:
           node-version: '22'
       - name: Export registry and build the static site
         run: |
-          python -m pip install ./tools/registry playwright
+          bash tools/ci/install.sh registry pages
           idemify registry export --output registry.json --vectors-output registry-vectors
           npm --prefix sdk/typescript ci --ignore-scripts
           npm --prefix sdk/typescript run build

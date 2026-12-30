@@ -41,20 +41,20 @@ tar czf "$out/registry-vectors-$version.tar.gz" registry-vectors
 for package in python typescript go rust rust/cps; do
   cp LICENSE "sdk/$package/"
 done
-python -m pip wheel --no-deps ./sdk/python -w "$out"
-python -m pip install --no-deps --force-reinstall "$out"/*.whl
+python -m pip wheel --no-index --no-build-isolation --no-deps ./sdk/python -w "$out"
+python -m pip install --no-index --no-deps --force-reinstall "$out"/*.whl
 PYTHONPATH='' python -c 'from idemify import Registry; from idemify_cps import Client'
 expected='idemify:file/google.com/items/abc'
 test "$(python -I sdk/python/example.py "$out/registry.json")" = "$expected"
 (
   cd sdk/typescript
-  npm install --ignore-scripts
+  npm ci --ignore-scripts
   npm pack --pack-destination "$out"
 )
 mkdir consumer
 (
   cd consumer
-  npm install --ignore-scripts --no-save "$out"/*.tgz
+  npm install --offline --ignore-scripts --no-save --no-audit "$out"/*.tgz
   node --input-type=module - "$out/registry.json" <<'JS'
 import { Registry } from '@idemify/ris';
 import { Client } from '@idemify/ris/cps';
