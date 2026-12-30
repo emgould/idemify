@@ -37,16 +37,18 @@ A fresh repository starts with an empty GitHub PR and issue list. Replacing the 
 Checks covers the registry, four SDKs, cross-language interoperability, server, Docker, Phanify simulation and package jobs. The platform badge describes the standard. Idemify is platform agnostic. The current package jobs verify builds on Linux and macOS. Docker verification runs on Linux. The license badge links to the MIT terms.
 
 - [x] Reviewed the public CodeQL and Scorecard runs on `main` and activated both README badges.
-- [ ] Register Idemify at [OpenSSF Best Practices](https://www.bestpractices.dev/) and use its own numeric project ID in both places below. An assessment can be in progress. Do not claim passing status manually.
+- [x] Registered [Idemify with OpenSSF Best Practices](https://www.bestpractices.dev/projects/19093). The live badge reports assessment progress.
 - [ ] Verify badge images and destinations in a signed-out browser.
 
 ```markdown
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/emgould/idemify/badge)](https://scorecard.dev/viewer/?uri=github.com/emgould/idemify)
 [![CodeQL](https://github.com/emgould/idemify/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/PROJECT_ID/badge)](https://www.bestpractices.dev/projects/PROJECT_ID)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19093/badge)](https://www.bestpractices.dev/projects/19093)
 ```
 
 ## Cut the prerelease
+
+- [ ] Write a [changelog](CHANGELOG.md) section headed `## <exact VERSION>` for this release. Summarize changes, upgrade impact and limitations. Identify every publicly known runtime vulnerability fixed in Idemify with its assigned CVE or equivalent identifier. Review the generated RELEASE-NOTES.md before publication.
 
 - [ ] Protect version tags. Confirm VERSION and SDK package versions agree. Create the exact reviewed version tag on the new repository only after launch approval.
 - [ ] The [Checks workflow](.github/workflows/check.yml) builds from a tracked checkout, runs the suites, verifies the packages and uploads the Linux bundle. A matching version tag push creates a **draft prerelease** only after the suites and both platform builds pass. Pull requests and manual checks cannot publish a release.

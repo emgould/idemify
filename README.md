@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/emgould/idemify/badge)](https://scorecard.dev/viewer/?uri=github.com/emgould/idemify)
 [![CodeQL](https://github.com/emgould/idemify/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
-[![OpenSSF Best Practices pending](https://img.shields.io/badge/OpenSSF_Best_Practices-pending-lightgrey.svg)](LAUNCH.md#activate-public-badges)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19093/badge)](https://www.bestpractices.dev/projects/19093)
 [![Platform agnostic](https://img.shields.io/badge/platform-agnostic-blue.svg)](#idemify)
 
 **Identify. Authorize. Coordinate.**
