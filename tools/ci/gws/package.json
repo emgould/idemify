@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "@googleworkspace/cli": "0.22.5"
+  }
+}

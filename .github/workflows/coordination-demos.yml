@@ -26,7 +26,7 @@ jobs:
           cargo fmt --manifest-path examples/etcd/Cargo.toml --check
           cargo build --locked --manifest-path examples/etcd/Cargo.toml
           cargo test --locked --manifest-path examples/etcd/Cargo.toml
-          python -m pip install ./tools/registry
+          bash tools/ci/install.sh registry
           idemify registry export --output registry.json
           echo "PYTHONPATH=$PWD/sdk/python:$PWD/examples/etcd:$PWD/examples/cross-framework" >> "$GITHUB_ENV"
           echo "DEMO_VENVS=$RUNNER_TEMP/envs" >> "$GITHUB_ENV"
@@ -73,7 +73,7 @@ jobs:
       - id: openclaw
         name: MCP versus OpenClaw plugin contract (TypeScript SDK)
         run: |
-          npm --prefix sdk/typescript install --ignore-scripts --no-audit --no-fund
+          npm --prefix sdk/typescript ci --ignore-scripts --no-audit --no-fund
           npm --prefix sdk/typescript run build
           python examples/cross-framework/run.py openclaw
       - id: crewai
@@ -89,9 +89,9 @@ jobs:
       - id: gws
         name: MCP versus Google Workspace CLI dry run
         run: |
-          npm install --prefix "$RUNNER_TEMP/gws" --ignore-scripts --no-audit --no-fund @googleworkspace/cli@0.22.5
-          node "$RUNNER_TEMP/gws/node_modules/@googleworkspace/cli/install.js"
-          PATH="$RUNNER_TEMP/gws/node_modules/.bin:$PATH" python examples/cross-framework/run.py google-workspace-cli
+          npm ci --prefix tools/ci/gws --ignore-scripts --no-audit --no-fund
+          node "$PWD/tools/ci/gws/node_modules/@googleworkspace/cli/install.js"
+          PATH="$PWD/tools/ci/gws/node_modules/.bin:$PATH" python examples/cross-framework/run.py google-workspace-cli
       - id: n8n
         name: Import and execute n8n workflow against MCP
         run: |
