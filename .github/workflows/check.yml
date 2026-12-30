@@ -80,4 +80,4 @@ jobs:
           test "$(cat COMMIT)" = "$GITHUB_SHA"
           gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" \
             --verify-tag --draft --prerelease --title "Idemify $GITHUB_REF_NAME" \
-            --notes "Developer preview. Verify SHA256SUMS before use. See RELEASE.md for installation and limitations."
+            --notes-file RELEASE-NOTES.md

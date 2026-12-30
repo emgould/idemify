@@ -29,6 +29,10 @@ updates:
       rust:
         patterns: ["*"]
   - package-ecosystem: pip
+    # MCP 2 replaces FastMCP and needs a coordinated examples migration.
+    ignore:
+      - dependency-name: "mcp"
+        update-types: ["version-update:semver-major"]
     directories: ["/sdk/python", "/tools/registry", "/tools/ci", "/examples/phanify", "/examples/crewai", "/examples/langgraph", "/examples/mcp", "/examples/microsoft-agent-framework"]
     schedule:
       interval: weekly

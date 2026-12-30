@@ -8,7 +8,7 @@ mkdir "$out"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 commit=$(git rev-parse HEAD)
-git archive "$commit" sdk registry tools/registry conformance/resource-identification LICENSE VERSION RELEASE.md | tar -x -C "$stage"
+git archive "$commit" sdk registry tools/registry conformance/resource-identification LICENSE VERSION RELEASE.md CHANGELOG.md | tar -x -C "$stage"
 cd "$stage"
 version=$(cat VERSION)
 if [[ ${GITHUB_REF:-} == refs/tags/v* ]]; then
@@ -28,6 +28,15 @@ if any(item != v for item in versions) or py != v.replace('-alpha.', 'a'):
     raise SystemExit('SDK version mismatch')
 PY
 cp VERSION LICENSE RELEASE.md "$out/"
+# Only include the section for this exact version in the GitHub draft.
+awk -v version="$version" '
+  /^## / { include = ($0 == "## " version); next }
+  include { print }
+' CHANGELOG.md > "$out/RELEASE-NOTES.md"
+grep -q '[^[:space:]]' "$out/RELEASE-NOTES.md" || {
+  echo "Missing release notes for $version" >&2
+  exit 1
+}
 printf '%s\n' "$commit" > "$out/COMMIT"
 # Resolve definitions, vectors, schemas and CLI from the same archive as the SDKs.
 python tools/registry/registry_cli.py registry validate
