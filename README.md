@@ -9,8 +9,8 @@
 [![Checks](https://github.com/emgould/idemify/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/check.yml)
 [![Coordination demos](https://github.com/emgould/idemify/actions/workflows/coordination-demos.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/coordination-demos.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![OpenSSF Scorecard pending](https://img.shields.io/badge/OpenSSF_Scorecard-pending-lightgrey.svg)](LAUNCH.md#activate-public-badges)
-[![CodeQL pending](https://img.shields.io/badge/CodeQL-pending-lightgrey.svg)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/emgould/idemify/badge)](https://scorecard.dev/viewer/?uri=github.com/emgould/idemify)
+[![CodeQL](https://github.com/emgould/idemify/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
 [![OpenSSF Best Practices pending](https://img.shields.io/badge/OpenSSF_Best_Practices-pending-lightgrey.svg)](LAUNCH.md#activate-public-badges)
 [![Platform agnostic](https://img.shields.io/badge/platform-agnostic-blue.svg)](#idemify)
 
