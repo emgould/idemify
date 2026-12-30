@@ -1,0 +1,36 @@
+{
+  "definition": "registry/taxonomies/file/microsoft.com/worksheet.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "drive_id": "id1",
+        "item_id": "id2",
+        "worksheet_id": "id3"
+      },
+      "expected": "idemify:file/microsoft.com/worksheets/id1/id2/id3"
+    },
+    {
+      "attributes": {
+        "drive_id": "id1",
+        "item_id": "id2",
+        "worksheet_id": "99"
+      },
+      "expected": "idemify:file/microsoft.com/worksheets/id1/id2/99"
+    },
+    {
+      "attributes": {
+        "item_id": "id2",
+        "worksheet_id": "id3"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "drive_id": "",
+        "item_id": "id2",
+        "worksheet_id": "id3"
+      },
+      "error": true
+    }
+  ]
+}

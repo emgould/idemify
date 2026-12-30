@@ -1,0 +1,40 @@
+{
+  "definition": "registry/taxonomies/source-control/github/repository.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "repository_id": "987654"
+      },
+      "expected": "idemify:source-control/github.com/repositories/987654"
+    },
+    {
+      "attributes": {
+        "repository_id": "a/b %é"
+      },
+      "expected": "idemify:source-control/github.com/repositories/a%2Fb%20%25%C3%A9"
+    },
+    {
+      "attributes": {},
+      "error": true
+    },
+    {
+      "attributes": {
+        "repository_id": ""
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "repository_id": "."
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "repository_id": "123",
+        "extra": "x"
+      },
+      "error": true
+    }
+  ]
+}

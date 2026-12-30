@@ -1,0 +1,9 @@
+taxonomy: "action"
+node: "operation"
+description: "Operation type shared by participating tools. Identity excludes target and invocation."
+attributes:
+  domain:
+    description: "Agreed functional domain supplied by a trusted adapter."
+  verb:
+    description: "Exact operation name from the shared vocabulary."
+template: "idemify:action/{domain}/{verb}"

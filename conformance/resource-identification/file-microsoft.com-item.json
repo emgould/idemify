@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/file/microsoft.com/item.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "drive_id": "id1",
+        "item_id": "id2"
+      },
+      "expected": "idemify:file/microsoft.com/items/id1/id2"
+    },
+    {
+      "attributes": {
+        "drive_id": "id1",
+        "item_id": "99"
+      },
+      "expected": "idemify:file/microsoft.com/items/id1/99"
+    },
+    {
+      "attributes": {
+        "item_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "drive_id": "",
+        "item_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

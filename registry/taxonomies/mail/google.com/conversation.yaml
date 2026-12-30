@@ -1,0 +1,12 @@
+taxonomy: "mail"
+provider: "google.com"
+node: "conversation"
+description: "Gmail thread within a mailbox."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  thread_id:
+    description: "Authoritative thread id as raw string, not a display name or alias."
+template: "idemify:mail/google.com/mailboxes/{mailbox_id}/conversations/{thread_id}"
+references:
+  - "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.threads"

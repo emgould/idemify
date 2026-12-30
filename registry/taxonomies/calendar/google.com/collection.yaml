@@ -1,0 +1,10 @@
+taxonomy: "calendar"
+provider: "google.com"
+node: "collection"
+description: "Google calendar collection; resolve primary to authoritative calendar ID."
+attributes:
+  calendar_id:
+    description: "Authoritative calendar ID, not a local alias."
+template: "idemify:calendar/google.com/collections/{calendar_id}"
+references:
+  - "https://developers.google.com/workspace/calendar/api/v3/reference/calendars"

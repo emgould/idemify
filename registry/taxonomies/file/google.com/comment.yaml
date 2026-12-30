@@ -1,0 +1,12 @@
+taxonomy: "file"
+provider: "google.com"
+node: "comment"
+description: "Drive comment scoped to file."
+attributes:
+  file_id:
+    description: "Authoritative file id as raw string, not a display name or alias."
+  comment_id:
+    description: "Authoritative comment id as raw string, not a display name or alias."
+template: "idemify:file/google.com/comments/{file_id}/{comment_id}"
+references:
+  - "https://developers.google.com/workspace/drive/api/reference/rest/v3/comments"

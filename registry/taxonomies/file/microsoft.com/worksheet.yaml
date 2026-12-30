@@ -1,0 +1,14 @@
+taxonomy: "file"
+provider: "microsoft.com"
+node: "worksheet"
+description: "Excel worksheet using worksheet ID, not name or index."
+attributes:
+  drive_id:
+    description: "Authoritative drive id as raw string, not a display name or alias."
+  item_id:
+    description: "Authoritative item id as raw string, not a display name or alias."
+  worksheet_id:
+    description: "Authoritative worksheet id as raw string, not a display name or alias."
+template: "idemify:file/microsoft.com/worksheets/{drive_id}/{item_id}/{worksheet_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/worksheet"

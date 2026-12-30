@@ -1,0 +1,12 @@
+taxonomy: "calendar"
+provider: "google.com"
+node: "event"
+description: "Google event scoped to its authoritative calendar; recurrence and shared aliases require further validation."
+attributes:
+  calendar_id:
+    description: "Authoritative calendar ID, not a local alias."
+  event_id:
+    description: "Provider-issued event ID within the calendar."
+template: "idemify:calendar/google.com/collections/{calendar_id}/events/{event_id}"
+references:
+  - "https://developers.google.com/workspace/calendar/api/v3/reference/events"

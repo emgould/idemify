@@ -1,0 +1,12 @@
+taxonomy: "task"
+provider: "google.com"
+node: "list"
+description: "Google Tasks list using provider ID; not @default alias."
+attributes:
+  account_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  list_id:
+    description: "Authoritative list id as raw string, not a display name or alias."
+template: "idemify:task/google.com/accounts/{account_id}/lists/{list_id}"
+references:
+  - "https://developers.google.com/tasks/reference/rest/v1/tasklists"

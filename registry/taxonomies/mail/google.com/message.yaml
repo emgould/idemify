@@ -1,0 +1,12 @@
+taxonomy: "mail"
+provider: "google.com"
+node: "message"
+description: "Stored Gmail message, not RFC Message-ID; draft edits should use draft identity."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  message_id:
+    description: "Authoritative message id as raw string, not a display name or alias."
+template: "idemify:mail/google.com/mailboxes/{mailbox_id}/messages/{message_id}"
+references:
+  - "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages"

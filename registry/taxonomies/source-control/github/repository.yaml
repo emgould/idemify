@@ -1,0 +1,10 @@
+taxonomy: "source-control"
+provider: "github.com"
+node: "repository"
+description: "A GitHub repository identified by its provider-issued repository ID, not its mutable name."
+attributes:
+  repository_id:
+    description: "Repository numeric ID represented as a raw string."
+template: "idemify:source-control/github.com/repositories/{repository_id}"
+references:
+  - "https://docs.github.com/en/rest/repos/repos"

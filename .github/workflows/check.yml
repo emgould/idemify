@@ -1,0 +1,83 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identification:
+    uses: ./.github/workflows/ris-prototype.yml
+  coordination:
+    uses: ./.github/workflows/cps-example.yml
+  clients:
+    uses: ./.github/workflows/cps-clients.yml
+  packages:
+    name: Package and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.22'
+          cache: false
+      - run: python -m pip install ./tools/registry
+      - name: Rehearse single-commit export in a disposable directory
+        env:
+          GIT_AUTHOR_NAME: Release rehearsal
+          GIT_COMMITTER_NAME: Release rehearsal
+          GIT_AUTHOR_EMAIL: rehearsal@example.invalid
+          GIT_COMMITTER_EMAIL: rehearsal@example.invalid
+        run: bash tools/release/clean-start.sh HEAD "$RUNNER_TEMP/clean-launch"
+      - name: Package from HEAD and verify untracked definitions are excluded
+        run: |
+          idemify registry export --output "$RUNNER_TEMP/expected.json"
+          scratch=$(mktemp -d registry/taxonomies/untracked.XXXXXX)
+          trap 'rm -f "$scratch/probe.yaml"; rmdir "$scratch"' EXIT
+          echo 'invalid: untracked' > "$scratch/probe.yaml"
+          bash tools/release/package.sh
+          cmp "$RUNNER_TEMP/expected.json" dist/registry.json
+          test "$(cat dist/COMMIT)" = "$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: runner.os == 'Linux'
+        with:
+          name: release-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+  draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [identification, coordination, clients, packages]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-candidate
+          path: dist
+      - name: Verify assets and create a draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check SHA256SUMS
+          test "$(cat VERSION)" = "$GITHUB_REF_NAME"
+          test "$(cat COMMIT)" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --prerelease --title "Idemify $GITHUB_REF_NAME" \
+            --notes "Developer preview. Verify SHA256SUMS before use. See RELEASE.md for installation and limitations."

@@ -1,0 +1,125 @@
+1
+00:00:03,460 --> 00:00:06,330
+You ask one agent to book a meeting.
+
+2
+00:00:06,390 --> 00:00:09,330
+It starts two more agents to help.
+
+3
+00:00:09,390 --> 00:00:12,220
+Now several agents are booking the same meeting.
+
+4
+00:00:12,280 --> 00:00:15,290
+Others are sending mail and issuing refunds.
+
+5
+00:00:15,350 --> 00:00:16,890
+That's one company.
+
+6
+00:00:16,950 --> 00:00:20,930
+What happens when its agents start working with yours?
+
+7
+00:00:20,990 --> 00:00:24,940
+How do they recognize the same meeting across different systems?
+
+8
+00:00:25,000 --> 00:00:28,040
+Idemify gives them a common name for that meeting.
+
+9
+00:00:28,100 --> 00:00:29,640
+A single URI.
+
+10
+00:00:29,700 --> 00:00:33,040
+With a shared lock, one assistant makes the change.
+
+11
+00:00:33,100 --> 00:00:35,890
+The other waits, then checks again.
+
+12
+00:00:35,950 --> 00:00:38,740
+But getting a turn doesn't mean you have permission.
+
+13
+00:00:38,800 --> 00:00:41,540
+Suppose the meeting needs to move again.
+
+14
+00:00:41,600 --> 00:00:42,940
+Approve it once.
+
+15
+00:00:43,000 --> 00:00:45,640
+The rest of your calendar stays off limits.
+
+16
+00:00:45,700 --> 00:00:49,620
+Companies can also define their own actions privately.
+
+17
+00:00:49,680 --> 00:00:50,920
+Take a refund.
+
+18
+00:00:50,980 --> 00:00:52,480
+For the same invoice,
+
+19
+00:00:52,540 --> 00:00:56,220
+company policy lets support refund forty-five dollars.
+
+20
+00:00:56,280 --> 00:00:57,560
+Five hundred?
+
+21
+00:00:57,620 --> 00:01:00,090
+That takes a finance manager's approval.
+
+22
+00:01:00,150 --> 00:01:03,300
+And payroll? Support can't change it.
+
+23
+00:01:03,360 --> 00:01:06,820
+Idemify names the resource and the action.
+
+24
+00:01:06,880 --> 00:01:09,190
+Your application enforces the rules.
+
+25
+00:01:09,320 --> 00:01:14,820
+Our first release includes SDKs
+for Rust, Go, TypeScript and Python.
+
+26
+00:01:15,180 --> 00:01:16,790
+Run it entirely in private.
+
+27
+00:01:16,880 --> 00:01:18,660
+There's no central platform to join.
+
+28
+00:01:18,940 --> 00:01:21,410
+Or share a common language across companies
+
+29
+00:01:21,550 --> 00:01:24,560
+by using public URI definitions.
+
+30
+00:01:24,800 --> 00:01:25,960
+It's an open standard.
+
+31
+00:01:26,080 --> 00:01:29,410
+Your agents can work across providers
+and across company lines.

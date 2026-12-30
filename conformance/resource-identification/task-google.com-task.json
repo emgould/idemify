@@ -1,0 +1,36 @@
+{
+  "definition": "registry/taxonomies/task/google.com/task.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "account_id": "id1",
+        "list_id": "id2",
+        "task_id": "id3"
+      },
+      "expected": "idemify:task/google.com/accounts/id1/tasks/id2/id3"
+    },
+    {
+      "attributes": {
+        "account_id": "id1",
+        "list_id": "id2",
+        "task_id": "99"
+      },
+      "expected": "idemify:task/google.com/accounts/id1/tasks/id2/99"
+    },
+    {
+      "attributes": {
+        "list_id": "id2",
+        "task_id": "id3"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "account_id": "",
+        "list_id": "id2",
+        "task_id": "id3"
+      },
+      "error": true
+    }
+  ]
+}

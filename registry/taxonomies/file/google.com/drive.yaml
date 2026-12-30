@@ -1,0 +1,10 @@
+taxonomy: "file"
+provider: "google.com"
+node: "drive"
+description: "Shared drive identified by its provider ID; not My Drive alias."
+attributes:
+  drive_id:
+    description: "Authoritative drive id as raw string, not a display name or alias."
+template: "idemify:file/google.com/drives/{drive_id}"
+references:
+  - "https://developers.google.com/workspace/drive/api/reference/rest/v3/drives"

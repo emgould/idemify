@@ -1,0 +1,12 @@
+taxonomy: "calendar"
+provider: "microsoft.com"
+node: "event"
+description: "Microsoft event using immutable ID within its mailbox; shared calendar and tenant scoping remain open."
+attributes:
+  mailbox_id:
+    description: "Authoritative mailbox identity; cross-tenant/cloud resolution pending."
+  immutable_event_id:
+    description: "Immutable event ID obtained using the provider's immutable ID option."
+template: "idemify:calendar/microsoft.com/mailboxes/{mailbox_id}/events/{immutable_event_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/outlook-immutable-id"

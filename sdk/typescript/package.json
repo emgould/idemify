@@ -1,0 +1,34 @@
+{
+  "name": "@idemify/ris",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node dist/test.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
+  },
+  "version": "0.1.0-alpha.1",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./cps": {
+      "types": "./dist/cps.d.ts",
+      "import": "./dist/cps.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/strict-json.js",
+    "dist/strict-json.d.ts",
+    "dist/cps.js",
+    "dist/cps.d.ts"
+  ]
+}

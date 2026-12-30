@@ -1,0 +1,16 @@
+{
+  "definition": "registry/taxonomies/calendar/microsoft.com/event.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "789",
+        "immutable_event_id": "xyz456"
+      },
+      "expected": "idemify:calendar/microsoft.com/mailboxes/789/events/xyz456"
+    },
+    {
+      "attributes": {},
+      "error": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+taxonomy: "file"
+provider: "google.com"
+node: "slide"
+description: "Slide page objectId within presentation, not position."
+attributes:
+  file_id:
+    description: "Authoritative file id as raw string, not a display name or alias."
+  slide_id:
+    description: "Authoritative slide id as raw string, not a display name or alias."
+template: "idemify:file/google.com/slides/{file_id}/{slide_id}"
+references:
+  - "https://developers.google.com/workspace/slides/api/guides/overview"

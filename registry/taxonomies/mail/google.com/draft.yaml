@@ -1,0 +1,12 @@
+taxonomy: "mail"
+provider: "google.com"
+node: "draft"
+description: "Stable draft container; underlying message can be replaced."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  draft_id:
+    description: "Authoritative draft id as raw string, not a display name or alias."
+template: "idemify:mail/google.com/mailboxes/{mailbox_id}/drafts/{draft_id}"
+references:
+  - "https://developers.google.com/workspace/gmail/api/guides/drafts"

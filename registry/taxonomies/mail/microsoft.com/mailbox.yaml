@@ -1,0 +1,10 @@
+taxonomy: "mail"
+provider: "microsoft.com"
+node: "mailbox"
+description: "Exchange mailbox; authoritative owner identity and tenant/cloud scope must be resolved."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+template: "idemify:mail/microsoft.com/mailboxes/{mailbox_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview"

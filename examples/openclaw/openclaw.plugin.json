@@ -1,0 +1,6 @@
+{
+  "id": "idemify-demo",
+  "name": "Idemify synthetic file tool",
+  "tools": ["idemify_rename"],
+  "configSchema": {"type":"object","properties":{},"additionalProperties":false}
+}

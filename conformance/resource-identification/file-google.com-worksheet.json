@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/file/google.com/worksheet.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "file_id": "id1",
+        "sheet_id": "42"
+      },
+      "expected": "idemify:file/google.com/worksheets/id1/42"
+    },
+    {
+      "attributes": {
+        "file_id": "id1",
+        "sheet_id": "99"
+      },
+      "expected": "idemify:file/google.com/worksheets/id1/99"
+    },
+    {
+      "attributes": {
+        "sheet_id": "42"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "file_id": "",
+        "sheet_id": "42"
+      },
+      "error": true
+    }
+  ]
+}

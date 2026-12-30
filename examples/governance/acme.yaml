@@ -1,0 +1,10 @@
+taxonomy: "action"
+provider: "acme.example"
+node: "operation"
+description: "Company-defined operation in the Acme vocabulary."
+attributes:
+  domain:
+    description: "Internal business domain."
+  verb:
+    description: "Exact internal operation name from the company's approved vocabulary."
+template: "idemify:action/acme.example/{domain}/{verb}"

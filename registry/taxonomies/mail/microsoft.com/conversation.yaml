@@ -1,0 +1,12 @@
+taxonomy: "mail"
+provider: "microsoft.com"
+node: "conversation"
+description: "Mailbox-scoped conversation grouping, not a globally shared thread."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  conversation_id:
+    description: "Authoritative conversation id as raw string, not a display name or alias."
+template: "idemify:mail/microsoft.com/mailboxes/{mailbox_id}/conversations/{conversation_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/message"

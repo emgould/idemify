@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/contacts/google.com/group.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "account_id": "id1",
+        "group_id": "id2"
+      },
+      "expected": "idemify:contacts/google.com/accounts/id1/groups/id2"
+    },
+    {
+      "attributes": {
+        "account_id": "id1",
+        "group_id": "99"
+      },
+      "expected": "idemify:contacts/google.com/accounts/id1/groups/99"
+    },
+    {
+      "attributes": {
+        "group_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "account_id": "",
+        "group_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

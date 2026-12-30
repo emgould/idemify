@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--HEAD-->
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;color:#112443;font:16px/1.55 system-ui,sans-serif;background:#fff}a{color:#1555bb;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button,a,input,select{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #129dac;outline-offset:3px}
+.wrap{width:min(1160px,90%);margin:auto}header,.row,nav,.brand,.actions,.bar{display:flex;align-items:center;gap:22px}.row,header,.bar{justify-content:space-between}header{padding:22px 0}.brand{font-size:26px;letter-spacing:-1.2px;gap:8px;color:inherit;font-weight:760}.brand svg{width:39px}nav a,header>a:last-child{font-size:14px;font-weight:600;color:#28405e}nav{gap:31px}header>a:last-child{border:1px solid #cad4e0;border-radius:9px;padding:8px 16px}
+.hero{background:radial-gradient(ellipse at 90% 85%,#d8f6f6,transparent 46%),linear-gradient(120deg,#f8fbff,#edf3ff);border-block:1px solid #e2eaf6}.hero .wrap{display:grid;grid-template-columns:1fr 1.04fr;gap:6%;align-items:center;padding:78px 0 88px}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.055em;line-height:1.06}h1{font-size:clamp(48px,5.25vw,73px);margin:19px 0 24px}h1 span{color:#165cd1}p{color:#465c76}.hero p{font-size:19px;line-height:1.58;max-width:475px}small,.tag{font:650 11px/1.5 ui-monospace,monospace;letter-spacing:1.35px;text-transform:uppercase}.tag{color:#1762b8}.tag:before{content:"";display:inline-block;width:7px;height:7px;background:#0b9c91;margin:0 9px 1px 0;border-radius:50%}.actions{margin:30px 0 20px;gap:12px;flex-wrap:wrap}.btn,button{border:1px solid #cdd9e8;background:white;border-radius:9px;padding:12px 18px;font-weight:640;font-size:14px;color:#112443;display:inline-block}.btn:hover,button:hover:enabled{border-color:#5486d3;text-decoration:none}.primary{background:#165cd1;color:white;border-color:#165cd1}.primary:hover{background:#104ba9}.note{font-size:13px;color:#53647e}
+.stage{background:radial-gradient(ellipse at 50% 38%,#16385a,transparent 63%),#0c1c35;box-shadow:0 24px 56px -20px #19395f70;border-radius:21px;color:white;overflow:hidden}.bar{padding:19px 24px;border-bottom:1px solid #ffffff20;color:#c5d5ef}.bar small:last-child{color:#5be4d3}.art{background-image:radial-gradient(#85a3c02b 1px,transparent 1px);background-size:15px 15px}.art svg{display:block;width:100%}.wire{fill:none;stroke:#81a6d9;stroke-width:2;stroke-dasharray:6 6}.active .wire{animation:flow 1.3s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}.stage text{fill:#fff;font-weight:600;font-size:16px;text-anchor:middle}.stage .hint{font:13px ui-monospace,monospace;fill:#a7c0df}.panel{fill:#162d4c;stroke:#43648a}.controls{padding:18px 22px;display:flex;align-items:center;gap:15px;border-top:1px solid #ffffff24;justify-content:space-between}.controls button{color:#062b35;background:#60e3d4;border:none;min-width:120px}.controls button:hover:enabled{background:#96f5e9}.controls output{font-size:14px;color:#e1ebfb}.reset{background:none;border:none;color:#cfddf2;padding:2px 4px;text-decoration:underline}.bar>div{display:flex;gap:14px;align-items:center}
+section.pad{padding:72px 0}h2{font-size:clamp(34px,3.3vw,49px);margin:12px 0 18px}h3{font-size:21px;letter-spacing:-.65px;margin-bottom:8px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:36px}.four article{border-top:2px solid #d6e2f3;padding-top:18px}.four small{color:#1762b8;display:block;margin-bottom:12px}.pale{background:#f5f8fc}.explorer{display:grid;grid-template-columns:34% 1fr;border:1px solid #cedced;background:white;border-radius:16px;margin-top:32px;overflow:hidden}.sidebar{padding:18px;border-right:1px solid #dee7f4}input,select{padding:10px;width:100%;border:1px solid #c9d5e4;border-radius:7px;background:#fff;color:inherit;min-width:0}#list{max-height:325px;overflow:auto;margin-top:12px}#list button{border:none;text-align:left;display:block;width:100%;padding:9px 12px}#list button:hover,#list [aria-pressed=true]{background:#e7f0ff;color:#114fb2}#list span{display:block;color:#526681;font-weight:400;font-size:13px}#detail{padding:30px;min-width:0}label{display:block;font:14px monospace;margin-top:16px}label input{margin-top:6px}.key,pre{background:#0e203a;color:#98f0e0;border-radius:10px;padding:18px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}.key{display:block}.two{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:6%}.two>*{min-width:0}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}.links a{padding:17px;background:white;border:1px solid #dbe6f4;border-radius:9px;font-weight:600;display:flex;justify-content:space-between;gap:10px}.links a:after{content:"›"}footer{padding:35px 0;font-size:14px}.row{flex-wrap:wrap}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:1fr;gap:34px}.hero .wrap{padding:48px 0}.hero p{max-width:650px}.stage{max-width:600px}.links{grid-template-columns:1fr 1fr}nav{gap:15px}header{flex-wrap:wrap}.four{gap:18px;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){header{gap:13px;padding:15px 0}nav{order:3;width:100%;overflow:auto;justify-content:space-between}nav a{font-size:13px}h1{font-size:clamp(39px,10vw,56px)}.hero p{font-size:17px}.explorer,.four,.links{grid-template-columns:1fr}nav{flex-wrap:wrap}#list{max-height:160px}.sidebar{border:0;border-bottom:1px solid #dee7f4}#detail{padding:20px}.bar,.controls{padding:14px;gap:10px}.controls button{min-width:103px;padding:11px}.controls output{font-size:13px}.bar small{font-size:10px;letter-spacing:.6px}.bar>div{gap:7px}section.pad{padding:46px 0}.actions .btn{padding:11px 13px}.stage text{font-size:18px}.stage .hint{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.film{display:inline-block;margin-top:15px;font-size:15px;font-weight:650}
+#access{border-top:1px solid #dce5f0}
+.hint-access{margin:16px 0 22px}
+.approval{border:1px solid #ccd9eb;border-radius:18px;padding:26px;box-shadow:0 13px 42px #1737610d}
+.approval small{color:#16635e}
+.pickers{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.pickers label{min-width:0;font:600 13px system-ui;color:#506780}
+.pickers select{margin-top:6px;font-size:14px;color:#102441}
+.when{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:22px 0 6px;color:#53647e;font-size:14px}
+.when strong{font-size:21px;color:#102441}
+#uri{display:block;overflow-wrap:anywhere;font-size:12px;color:#486480}
+#permission{margin:20px 0 16px;background:#eff5ff;color:#153f80;padding:14px;border-radius:10px;font-size:15px}
+#permission[data-result=blocked]{background:#fff0eb;color:#92361c}
+#permission[data-result=allowed]{background:#e2f8f2;color:#075d53}
+.choices:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+.choices button{padding:11px 12px}
+.accessFoot{border-top:1px solid #dee7f4;margin-top:20px;padding-top:14px;gap:8px}
+.accessFoot button,#clearAccess{border:none;padding:5px 0;color:#1656b0;font-size:13px}
+.accessFoot button:disabled{color:#6e7e91}
+@media(max-width:540px){.pickers{grid-template-columns:1fr;gap:0}.approval{padding:16px}.choices button{flex:1 1 auto}.approval .row{gap:6px}}
+#mailActions button[hidden]{display:none}
+#mailbox{background:white}
+#mailbox .mailOptions{grid-template-columns:1fr 1fr}
+.mailSubject{border-block:1px solid #dce5f0;padding:14px 0;margin:16px 0;font-size:15px}
+#mailRows label{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:600 14px system-ui}
+#mailRows input{width:19px;height:19px;flex:none;accent-color:#11736c}
+#mailRows code{display:block;overflow-wrap:anywhere;color:#486480;font:12px/1.55 monospace}
+#mailRows span{min-width:0}
+#mailStatus{margin:19px 0 12px;padding:13px;border-radius:8px;color:#153f80;background:#eff5ff;overflow-wrap:anywhere}
+#mailReset{color:#1656b0;border:0;padding:5px}
+#mail .accessFoot{font-size:13px;color:#445b74}
+@media(max-width:540px){#mailbox .mailOptions{grid-template-columns:1fr}}
+#governance{background:#eef5fc;border-block:1px solid #dce7f2}
+.intro{max-width:750px}
+.govGrid{display:grid;grid-template-columns:1fr 1.12fr;margin:30px 0 16px;border-radius:18px;background:white;overflow:hidden;border:1px solid #cddbea}
+.requestPane{background:#112747;color:white;padding:30px;min-width:0}
+.requestPane label{margin:0 0 10px;font:600 16px system-ui}
+.requestPane select{color:#112747;font-size:15px;padding:12px}
+.requestPane dl{margin:24px 0 0}
+.requestPane dt{color:#b8cae5;font:600 12px system-ui;text-transform:uppercase;letter-spacing:1px;margin-top:20px}
+.requestPane dd{margin:6px 0 0;color:#91f0da;font:14px/1.5 monospace;overflow-wrap:anywhere}
+#govKind{letter-spacing:0;text-transform:none;color:#fff}
+#decisions{padding:6px 28px;display:grid}
+#decisions article{align-self:center;padding:18px 0}
+#decisions article+article{border-top:1px solid #dce5f2}
+#decisions strong{font-size:16px}
+#decisions p{font-size:14px;margin-top:6px}
+#decisions .row{gap:8px}
+#decisions span{font-size:12px;font-weight:700;border-radius:18px;padding:4px 10px}
+.allow{color:#07634d;background:#dcf7ee}
+.ask{color:#835008;background:#fff0cd}
+.deny{color:#982f37;background:#ffe9e8}
+.govDetail{font-size:14px}
+@media(max-width:960px){.govGrid{grid-template-columns:1fr}.requestPane{padding:20px}#decisions{padding:4px 20px}header nav{flex-wrap:wrap;gap:12px}}
+@media(max-width:540px){.requestPane select{font-size:13px;padding:10px 4px}.requestPane dd{font-size:13px}}
+.uriHero{background:radial-gradient(ellipse at 50% 16%,#153d5c,transparent 70%),#081831;color:white;text-align:center;position:relative;isolation:isolate}
+.uriHero:before{content:"";position:absolute;inset:0;background:radial-gradient(#8fcdff36 1px,transparent 1px) center/20px 20px;mask-image:linear-gradient(black,transparent 72%);z-index:-1}
+.uriHero .wrap{padding:clamp(38px,6vw,84px) 0}
+.uriChoices{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.uriChoices button{padding:7px 15px;background:#0c2542;color:#cae2f6;border:1px solid #476381;border-radius:30px;font-size:14px}
+.uriChoices button[aria-pressed=true]{background:#75f1db;color:#062a38;border-color:transparent}
+#cycle{width:38px;padding-inline:0}
+.uriLine{display:grid;place-items:center;min-height:108px;margin:16px auto 0}
+#sample{font:600 clamp(16px,2.48vw,32px)/1.55 ui-monospace,monospace;letter-spacing:-.045em;color:#eef7ff;overflow-wrap:anywhere;min-width:0}
+#sample b{color:#78f5de}#segments span{display:inline-block;animation:slideIn .45s both;animation-delay:calc(var(--i)*65ms)}
+#segments span:first-child{color:#94c5ff}
+#segments span:last-child{color:#ffdc98}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#purpose{font-size:18px;color:#d0e4fc;min-height:3.2em;margin:auto;text-wrap:balance}
+.uriHero h1{font-size:clamp(34px,4.6vw,64px);line-height:1.1;margin:24px 0 0;text-wrap:balance}
+.uriHero h1 span{color:#9bbffc}
+.uriHero .actions{justify-content:center;margin:32px 0 0}
+.uriHero .primary{background:#76f2dd;border-color:#76f2dd;color:#052739}
+.uriHero .btn:not(.primary){background:transparent;color:#f2f7ff;border-color:#7289aa}
+.hero h2{margin:18px 0;font-size:clamp(42px,5vw,68px)}.hero h2 span{color:#165cd1}
+@media(max-width:600px){
+.uriChoices{gap:4px}.uriChoices button{font-size:12px;padding:7px 2vw}#cycle{width:30px}
+#purpose{font-size:16px;min-height:4.7em}.uriHero .btn{padding:11px;font-size:13px}
+#sample{font-size:clamp(16px,4.5vw,22px)}#segments span{max-width:100%}
+}
+/* Both layers share a grid cell so crossfading keeps the page stable. */
+.uriHero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.uriHero>div{grid-area:1/1;transition:opacity .3s ease}
+.uriHero>div[inert]{opacity:0;pointer-events:none}
+#player{width:min(94%,980px,calc((100svh - 108px)*16/9));margin:0 auto;padding:14px 0 22px}
+#player video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;box-shadow:0 14px 44px #0005}
+#player .row{gap:8px;margin:0 0 10px}
+#player button{color:white;border:1px solid #7693ae;background:#122c45;padding:8px 14px}
+#player button:hover{background:#234767}
+#player a{color:#76f2dd;font-size:14px}
+#player p{color:white;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.uriHero>div{transition:none}}
+.guide{max-width:760px;padding:48px 0 70px;overflow-wrap:anywhere}
+.guide h1{font-size:clamp(36px,5vw,58px)}
+.guide h2{font-size:28px;margin-top:36px}
+.guide p{font-size:18px;margin:18px 0}
+.guide pre{white-space:pre;overflow:auto}
+.guide li{margin:8px 0}
+.guide .lead{color:#1555bb;font-size:21px}
+.byline{font-size:15px;font-weight:600;color:#465c76}
+.guide .actions{border-top:1px solid #dbe6f4;padding-top:24px}
+footer.row{border-top:1px solid #dbe6f4;gap:16px}
+@media(max-width:1100px){header nav{gap:15px}}
+@media(max-width:960px){header{flex-wrap:wrap;gap:12px}header nav{width:100%;order:3;justify-content:space-between;gap:10px}}
+@media(max-width:680px){header nav{display:grid;grid-template-columns:repeat(4,auto);gap:6px 4px}header nav a{padding:4px 0;text-align:center}}
+@media(max-width:360px){header nav a{font-size:12px}}
+</style>
+<header class="wrap"><a class="brand" href="#home"><!--LOGO-->Idemify</a><nav><a href="./about/">About</a><a href="#governance">Governance</a><a href="#access">Approvals</a><a href="#mail">Email</a><a href="#registry">Registry</a><a href="#start">SDKs</a><a href="#examples">Examples</a><a href="#guides">Guides</a></nav><a href="https://github.com/emgould/idemify">GitHub</a></header>
+<main id="home">
+<section class="uriHero" aria-label="Explore Idemify">
+<div class="wrap" id="intro">
+<div class="uriChoices" role="group" aria-label="Choose a scenario">
+<button>Calendar</button><button>Email</button><button>Files</button><button>Actions</button>
+<button id="cycle" aria-label="Play URI examples">▶︎</button>
+</div>
+<div class="uriLine"><code id="sample"><b>idemify:</b><span id="segments"></span></code></div>
+<p id="purpose"></p>
+<h1>One URI standard.<br><span>Common ground for AI agents.</span></h1>
+<div class="actions"><a class="btn primary" href="#demo">Try the shared lock &nbsp;→</a><a class="btn" href="./idemify.mp4" aria-controls="player">Watch the film<span class="runtime"></span></a></div>
+</div>
+<div id="player" inert>
+<div class="row"><button id="closeFilm" type="button">← Back to intro</button><a href="./idemify.mp4" download>Download MP4</a></div>
+<video id="movie" src="./idemify.mp4" playsinline controls preload="metadata" aria-label="Idemify introduction"></video>
+<p id="playHelp" role="status" hidden></p>
+</div>
+</section>
+<section class="hero"><div class="wrap"><div>
+<div class="tag">Open resource coordination standard</div>
+<h2>Identify.<br>Authorize.<br><span>Coordinate.</span></h2>
+<p>Give agents a common way to name resources and actions. Your app can apply one policy across tools, ask for approval and coordinate edits.</p>
+<div class="actions"><a class="btn primary" href="#access">Try approvals &nbsp;→</a><a class="btn" href="#start">Get started</a></div>
+<div class="note">Founding draft &nbsp; · &nbsp; MIT licensed &nbsp; · &nbsp; Platform agnostic</div>
+<a class="film" href="./idemify.mp4" aria-controls="player">Watch the film<span class="runtime"></span></a><p class="note">The film shows how agents working through different tools can use a common identifier to coordinate changes. The integrations are illustrative.</p></div>
+<div class="stage" id="demo">
+<div class="bar"><small>Shared lock</small><div><small>Local simulation</small><button class="reset" id="reset">Reset</button></div></div>
+<div class="art">
+<svg viewBox="0 0 530 265" role="img" aria-label="Two independent agents requesting exclusive access to the same Python file">
+<path id="lineA" class="wire" d="M155 73H175Q197 73 197 96V110Q197 132 221 132H234"/>
+<path id="lineB" class="wire" d="M155 192H175Q197 192 197 170V154Q197 132 221 132H234"/>
+<path d="M308 132H371" class="wire"/>
+<g transform="translate(22,33)"><rect width="133" height="80" rx="13" class="panel"/><text x="66" y="32">Agent A</text><text class="hint" id="a" x="66" y="56">Ready</text></g>
+<g transform="translate(22,152)"><rect width="133" height="80" rx="13" class="panel"/><text x="66" y="32">Agent B</text><text class="hint" id="b" x="66" y="56">Ready</text></g>
+<circle cx="269" cy="132" r="52" fill="#2cd6c1" opacity=".09"/><circle cx="269" cy="132" r="39" stroke="#54ddd4" fill="#0c3d51"/>
+<g stroke="#77f8e5" fill="none" stroke-width="4" stroke-linecap="round"><path id="latch" d="M259 131V121a10 10 0 0 1 20 0"/><rect x="253" y="130" width="32" height="22" rx="5"/><path d="M269 139v4"/></g>
+<text class="hint" x="269" y="209" id="lock">Available</text>
+<rect x="371" y="78" width="138" height="108" rx="13" class="panel"/>
+<g stroke="#95bfff" fill="none" stroke-width="2.5" stroke-linejoin="round"><path d="M427 98h17l10 10v23h-27zM444 98v11h10M433 116h15M433 123h10"/></g><text x="440" y="161">greeting.py</text>
+</svg></div>
+<div class="controls"><output id="status" aria-live="polite">Both agents want to edit greeting.py.</output><button id="step">Run demo →</button></div>
+</div></div></section>
+<section id="how" class="pad wrap"><div class="tag">How it works</div><h2>How agents use shared IDs</h2>
+<div class="four"><article><small>01 &nbsp; / &nbsp; Identify</small><h3>Find the same resource</h3><p>Each connector resolves an authoritative ID. Both build the same key even if their tools use different names for the file.</p></article>
+<article><small>02 &nbsp; / &nbsp; Authorize</small><h3>Check permission</h3><p>The host checks the agent, action and ID. It can allow, deny or ask you. A shared ID alone gives no access.</p></article>
+<article><small>03 &nbsp; / &nbsp; Observe</small><h3>See who’s working</h3><p>Participants can announce activity and watch for changes. An activity notice alone never blocks a write.</p></article>
+<article><small>04 &nbsp; / &nbsp; Coordinate</small><h3>Take turns writing</h3><p>Writers request the same key in one namespace at a shared provider. Only the holder proceeds. Outside tools can bypass the lock.</p></article></div></section>
+<section id="governance" class="pad">
+<div class="wrap">
+<div class="tag">Corporate governance · Policy simulator</div>
+<h2>One policy across tools and agents.</h2>
+<p class="intro">Choose a request to compare decisions at a fictional company. Switch from Gmail to Microsoft Graph to see the same action and recipient IDs. Then compare two refund amounts.</p>
+<div class="govGrid">
+<div class="requestPane">
+<label for="request">What should the agent do?</label>
+<select id="request"></select>
+<dl>
+<dt>Tool</dt><dd id="govTool"></dd>
+<dt>Action ID <span id="govKind"></span></dt><dd id="govAction"></dd>
+<dt>Target ID</dt><dd id="govTarget"></dd>
+</dl>
+</div>
+<div id="decisions" aria-live="polite"></div>
+</div>
+<p class="govDetail">The host applies company rules to exact IDs, roles and amounts. These action definitions are experimental. All decisions use synthetic inputs. No operation runs. <a href="https://github.com/emgould/idemify/tree/main/examples/governance">Explore the Python example →</a></p>
+</div>
+</section>
+<section class="pad wrap two" id="access">
+<div>
+<div class="tag">Access control · Try it</div>
+<h2>Can this agent move this meeting?</h2>
+<p>Agent A wants to move a meeting. Your calendar app can ask for permission using the exact event ID. Allow one change or let this agent reschedule this meeting for the rest of the session.</p>
+<p class="hint-access">Switch agents or meetings to see where permission stops. Anyone in this simulation can read the schedule. Neither agent can delete an event.</p>
+<a href="https://github.com/emgould/idemify/tree/main/examples/authorization">Run the MCP approval example →</a>
+</div>
+<div class="approval">
+<div class="row"><small>Calendar · Local simulation</small><button id="clearAccess">Reset</button></div>
+<div class="pickers">
+<label>Agent<select id="actor"><option>Agent A</option><option>Agent B</option></select></label>
+<label>Meeting<select id="meeting"><option value="board">Quarterly Board Review</option><option value="team">Team Planning</option></select></label>
+</div>
+<div class="when"><span>Jan 12, 2027 · UTC</span><strong id="change"></strong></div>
+<code id="uri"></code>
+<div id="permission" role="status" aria-live="polite"></div>
+<div class="choices" id="choices"><button class="primary" id="once">Allow once</button><button id="session">Allow for session</button><button id="deny">Deny</button></div>
+<div class="choices" id="another" hidden><button class="primary" id="again">Request another move</button></div>
+<div class="row accessFoot"><button id="tryDelete">Try deleting</button><button id="forget" disabled>Revoke permission</button></div>
+</div>
+</section>
+<section id="mail" class="pad pale">
+<div class="wrap two">
+<div>
+<div class="tag">Email permissions</div>
+<h2>Who can your agent email?</h2>
+<p>Allow routine updates to trusted recipients. If even one address is missing from the list, ask before sending or block the whole message.</p>
+<p class="hint-access">Try adding Lee to Bcc. The host checks every recipient, including hidden copies. A one-time approval never adds Lee to the list.</p>
+<a href="https://github.com/emgould/idemify/tree/main/examples/mail-approval">Run the MCP email example →</a>
+</div>
+<div class="approval" id="mailbox">
+<div class="row"><small>Agent A · Simulated outbox</small><button id="mailReset">Reset</button></div>
+<div class="pickers mailOptions">
+<label>Outside the list<select id="mailMode"><option value="ask">Ask me first</option><option value="reject">Reject</option></select></label>
+<label>Copy Lee<select id="mailRole"><option value="">No copy</option><option>To</option><option>Cc</option><option>Bcc</option></select></label>
+</div>
+<div class="mailSubject"><strong>Project update</strong><p>The review is scheduled for Friday.</p></div>
+<div class="row"><small>Recipients</small><small>On allowlist</small></div>
+<div id="mailRows"></div>
+<div id="mailStatus" role="status" aria-live="polite"></div>
+<div class="choices" id="mailActions">
+<button class="primary" id="mailSend">Simulate send</button>
+<button class="primary" id="mailOnce" hidden>Allow once</button>
+<button id="mailDeny" hidden>Deny</button>
+</div>
+<div class="row accessFoot"><span>No email leaves this browser.</span><strong id="mailCount"></strong></div>
+</div>
+</div>
+</section>
+<section id="registry" class="pad"><div class="wrap"><div class="tag">Registry explorer</div><h2>Build a resource key</h2><p>Search DEFINITION_COUNT draft definitions and try synthetic IDs. Values stay in this browser. No lock is acquired.</p>
+<div class="explorer"><div class="sidebar"><input type="search" id="query" placeholder="Search files, events, providers…" aria-label="Search definitions"><div id="list"></div></div>
+<div id="detail"><h3 id="name"></h3><p id="desc"></p><div id="fields"></div><output id="key" class="key" aria-live="polite"></output><div class="row"><button id="copy">Copy key</button><a id="ref">Provider documentation</a></div></div></div></div></section>
+<section id="start" class="pad wrap two"><div><div class="tag">Developer quickstart</div><h2>Try the registry offline</h2><p>In a POSIX shell from the source checkout, use a Python virtual environment to export the registry. Once installed, the SDK can build keys without a server or account.</p><div class="actions"><a class="btn primary" href="https://github.com/emgould/idemify#try-it-locally">Setup guide</a><a href="https://github.com/emgould/idemify/tree/main/sdk">All four SDKs</a></div></div>
+<pre><code>python -m pip install -e tools/registry
+idemify registry export --output registry.json
+PYTHONPATH=sdk/python python - &lt;&lt;'PY'
+from idemify import Registry
+
+r = Registry.load("registry.json")
+print(r.identify("file", "google.com", "item",
+                 {"file_id": "abc"}))
+PY
+<span style="color:white"># idemify:file/google.com/items/abc</span></code></pre></section>
+<section id="examples" class="pad pale"><div class="wrap"><div class="tag">Implementation gallery</div><h2>See it work across tools</h2><p>Independent examples use synthetic data. The coding sandbox tests two MCP sessions. OpenClaw uses a test harness and the Google CLI runs in dry-run mode.</p>
+<div class="links"><a href="https://github.com/emgould/idemify/tree/main/examples/governance">Corporate governance</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/authorization">MCP approvals</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/mail-approval">Email allowlist</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/cross-framework">Cross-framework demo</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/cps-server">Rust + SQLite</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/etcd">Rust + etcd</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/mcp">MCP</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/langgraph">LangGraph</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/crewai">CrewAI</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/hermes">Hermes Agent</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/coding-agents">Coding agents</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/openclaw">OpenClaw</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/microsoft-agent-framework">Microsoft Agent Framework</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/google-workspace-cli">Google Workspace CLI</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/n8n">n8n</a>
+<a href="https://github.com/emgould/idemify/tree/main/examples/phanify">Phanify</a></div>
+<a href="https://github.com/emgould/idemify/actions/workflows/coordination-demos.yml">Inspect automated demo results</a></div></section>
+<!--GUIDES-->
+</main>
+<footer class="wrap row"><div><strong>Idemify · Founding draft</strong><br>Founded by <!--FOUNDER--></div><a href="./about/">About</a><a href="./why-i-created-idemify/">Founder’s note</a><a href="./registry.json" download>Registry JSON</a><a href="https://github.com/emgould/idemify/tree/main/specifications">Specifications</a><a href="https://github.com/emgould/idemify/blob/main/GOVERNANCE.md">Governance</a><a href="https://github.com/emgould/idemify/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/emgould/idemify/blob/main/LICENSE">MIT license</a></footer>
+<script>
+/*CONSTRUCTOR*/
+const definitions=/*SNAPSHOT*/;
+const el=id=>document.getElementById(id);
+const states=[
+ ['Ready','Ready','Available','Both agents want to edit greeting.py.','Run demo →'],
+ ['201 Granted','Ready','Held by A','A reserves the demo repository.','B tries →'],
+ ['Editing','409 Conflict','Held by A','B gets a conflict and skips the edit.','Release A →'],
+ ['204 Released','Waiting','Available','A saves and releases. B must try again.','Retry B →'],
+ ['Done','201 Granted','Held by B','B can now re-read the file and edit it.','Finish →'],
+ ['Done','204 Released','Available','Two edits completed, one at a time.','Replay →']
+];
+let phase=0;
+function render(i){
+ phase=i;
+ ['a','b','lock','status','step'].forEach((id,n)=>el(id).textContent=states[i][n]);
+ const held=[1,2,4].includes(i);
+ el('demo').classList.toggle('active',held);
+ el('latch').setAttribute('d','M259 131V121a10 10 0 0 1 20 0'+(held?'v10':''));
+ for(const letter of ['A','B']){
+ const color=states[i][2].endsWith(letter)?'#60e3d4':i===2&&letter==='B'?'#ffbc70':'';
+ el('line'+letter).style.stroke=color;el(letter.toLowerCase()).style.fill=color;
+ }
+}
+el('reset').onclick=()=>render(0);el('step').onclick=()=>render(phase===5?1:phase+1);
+const provider=d=>d.provider||'Provider independent';
+const label=d=>d.taxonomy+' / '+d.node;
+let chosen=definitions.find(d=>d.taxonomy==='file'&&d.provider==='google.com'&&d.node==='item');
+function select(d){
+ chosen=d;
+ for(const b of el('list').children)b.setAttribute('aria-pressed',String(b.dataset.id===String(definitions.indexOf(d))));
+ el('name').textContent=provider(d)+' · '+label(d);
+ el('desc').textContent=d.description;
+ el('fields').replaceChildren();
+ const ref=d.references?.find(url=>url.startsWith('https://'));
+ el('ref').hidden=!ref;if(ref)el('ref').href=ref;
+ const fields={};
+ function update(){
+  el('copy').textContent='Copy key';
+  try{
+   el('key').textContent=identify(d,Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value])));
+   el('copy').disabled=false;
+  }catch{
+   el('key').textContent='Enter a value for each attribute. A single or double dot is invalid.';
+   el('copy').disabled=true;
+  }
+ }
+ for(const [name,attr] of Object.entries(d.attributes)){
+  const l=document.createElement('label'),input=document.createElement('input');
+  l.textContent=name;input.value=({address:'alex@example.org',file_id:'abc',calendar_id:'team@example.com',event_id:'evt42',repository_id:'123456'})[name]||'demo-'+(Object.keys(fields).length+1);
+  input.autocomplete='off';input.spellcheck=false;input.oninput=update;fields[name]=input;
+  const help=document.createElement('div');help.className='note';help.textContent=attr.description;
+  l.append(input,help);el('fields').append(l);
+ }
+ update()
+}
+function search(){
+ const q=el('query').value.toLowerCase().trim().split(/\s+/);
+ const matches=definitions.filter(d=>q.every(w=>(label(d)+' '+provider(d)+' '+d.description+' '+Object.keys(d.attributes).join(' ')).toLowerCase().includes(w)));
+ el('list').replaceChildren();el('detail').hidden=!matches.length;
+ if(!matches.length){el('list').textContent='No definitions found. Try “calendar” or “google”.';return}
+ for(const d of matches){
+  const b=document.createElement('button'),sub=document.createElement('span');
+  b.dataset.id=definitions.indexOf(d);b.textContent=label(d);sub.textContent=provider(d);b.append(sub);b.onclick=()=>select(d);
+  el('list').append(b)
+ }
+ select(matches.includes(chosen)?chosen:matches[0]);
+ const selected=el('list').querySelector('[aria-pressed=true]');
+ el('list').scrollTop=selected.offsetTop-el('list').firstElementChild.offsetTop;
+}
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('key').textContent);el('copy').textContent='Copied'}
+ catch{const range=document.createRange();range.selectNodeContents(el('key'));getSelection().removeAllRanges();getSelection().addRange(range);el('copy').textContent='Key selected'}
+};
+el('query').oninput=search;search();render(0);
+// In-memory illustration only. Real enforcement belongs in the trusted host.
+const eventDefinition=definitions.find(d=>d.taxonomy==='calendar'&&d.provider==='google.com'&&d.node==='event');
+const grants=new Set();
+const hours=new Map();
+function current(){
+ const uri=identify(eventDefinition,{calendar_id:'work',event_id:el('meeting').value});
+ const agent=el('actor').value;
+ const scope=JSON.stringify([agent,'reschedule',uri]);
+ const hour=hours.get(uri)??10;
+ return {uri,agent,scope,hour,next:hour===12?10:hour+1};
+}
+function displayAccess(message='',result='ask'){
+ const {uri,scope,agent,hour,next}=current();
+ const saved=grants.has(scope);
+ el('uri').textContent=uri;
+ el('change').textContent=message?hour+':00':hour+':00 → '+next+':00';
+ el('permission').textContent=message||(saved?
+   agent+' has permission for this meeting. Request a move to use it.':
+   agent+' wants to reschedule this meeting. Allow this change?');
+ el('permission').dataset.result=result;
+ el('choices').hidden=Boolean(message)||saved;
+ el('another').hidden=!el('choices').hidden;
+ el('again').textContent=saved?'Move to '+next+':00 with permission':'Request another move';
+ el('forget').disabled=!saved;
+}
+function move(mode){
+ const {uri,scope,agent,next}=current();
+ if(mode==='saved'&&!grants.has(scope))return displayAccess();
+ if(mode==='session')grants.add(scope);
+ hours.set(uri,next);
+ const reason={once:'One change approved. The next move needs permission.',
+   session:'Session permission saved for this agent and event.',
+   saved:'Existing permission used. No new approval needed.'};
+ displayAccess(agent+' moved this meeting to '+next+':00. '+reason[mode],'allowed');
+}
+for(const id of ['actor','meeting'])el(id).onchange=()=>displayAccess();
+for(const mode of ['once','session'])el(mode).onclick=()=>move(mode);
+el('deny').onclick=()=>displayAccess('Declined. The time did not change.','blocked');
+el('again').onclick=()=>move('saved');
+el('tryDelete').onclick=()=>displayAccess('Deletion blocked by policy. Rescheduling permission never allows deletion.','blocked');
+el('forget').onclick=()=>{
+ grants.delete(current().scope);
+ displayAccess('Permission revoked. The next move needs approval.');
+};
+el('clearAccess').onclick=()=>{
+ grants.clear();hours.clear();
+ el('meeting').selectedIndex=0;el('actor').selectedIndex=0;
+ displayAccess();
+};
+displayAccess();
+// Fixed synthetic envelope. The host checks complete keys, never display names.
+const recipient=definitions.find(d=>d.taxonomy==='mail'&&!d.provider&&d.node==='recipient');
+const destinations=['alex@example.org','sam@example.org','lee@example.net'].map(address=>({
+ address,key:identify(recipient,{address})
+}));
+const enabled=new Set();
+let sent=0,pending=false;
+function mailMessage(text,ask=false){
+ pending=ask;
+ el('mailStatus').textContent=text;
+ el('mailSend').hidden=ask;
+ el('mailOnce').hidden=el('mailDeny').hidden=!ask;
+ el('mailCount').textContent='Sent: '+sent;
+}
+function envelope(){
+ return destinations.map((entry,i)=>({...entry,role:['To','Cc',el('mailRole').value][i]})).filter(e=>e.role);
+}
+function outside(){
+ return envelope().filter(e=>!enabled.has(e.key));
+}
+function drawMail(){
+ el('mailRows').replaceChildren();
+ for(const {role,address,key} of envelope()){
+  const row=document.createElement('label'),box=document.createElement('input');
+  const name=document.createElement('span'),uri=document.createElement('code');
+  name.textContent=role+' · '+address;
+  uri.textContent=key;
+  name.append(uri);
+  box.type='checkbox';box.checked=enabled.has(key);
+  box.setAttribute('aria-label','Allowlist '+address);
+  box.onchange=()=>{if(box.checked)enabled.add(key);else enabled.delete(key);drawMail()};
+  row.append(name,box);el('mailRows').append(row);
+ }
+ const count=outside().length;
+ mailMessage(count?count+' unlisted. '+(el('mailMode').value==='ask'?'Approval required.':'Policy will block this email.'):'All recipients are on the allowlist.');
+}
+function mailReset(){
+ enabled.clear();destinations.slice(0,2).forEach(e=>enabled.add(e.key));
+ el('mailRole').value='';el('mailMode').value='ask';sent=0;drawMail();
+}
+el('mailSend').onclick=()=>{
+ const unknown=outside();
+ if(!unknown.length){sent++;mailMessage('Sent to all listed recipients in the simulation.');return}
+ if(el('mailMode').value==='reject')return mailMessage('Blocked. Nobody received this message.');
+ mailMessage('Allow this email once? Unlisted: '+unknown.map(e=>e.role+' '+e.address).join(', '),true);
+};
+el('mailOnce').onclick=()=>{if(pending){sent++;mailMessage('Sent once to everyone shown. The allowlist is unchanged.')}};
+el('mailDeny').onclick=()=>{if(pending)mailMessage('Declined. Nobody received this message.')};
+el('mailRole').onchange=el('mailMode').onchange=drawMail;
+el('mailReset').onclick=mailReset;
+mailReset();
+// Use the reference host's simulated decisions. No private registry is fetched.
+const scenarios=/*GOVERNANCE*/;
+function showUriExamples(){
+ const intro=el('intro'),player=el('player'),movie=el('movie'),help=el('playHelp');
+ let opener=null;
+ function runtime(){
+  if(!Number.isFinite(movie.duration))return;
+  const seconds=Math.round(movie.duration);
+  document.querySelectorAll('.runtime').forEach(label=>{
+   label.textContent=' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  });
+ }
+ movie.addEventListener('loadedmetadata',runtime);
+ runtime();
+ function closeMovie(){
+  if(!opener)return;
+  movie.pause();
+  player.inert=true;
+  intro.inert=false;
+  run(playing);
+  const link=opener;
+  opener=null;
+  link.focus({preventScroll:true});
+  link.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+ function playbackHelp(){
+  if(!opener)return;
+  help.textContent=movie.error?'Playback unavailable. Download the MP4 to watch it.':'Press Play to start the film.';
+  help.hidden=false;
+ }
+ movie.addEventListener('error',playbackHelp);
+ movie.addEventListener('playing',()=>{help.hidden=true});
+ el('closeFilm').onclick=closeMovie;
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!document.fullscreenElement)closeMovie();
+ });
+ document.querySelectorAll('a[aria-controls="player"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+   event.preventDefault();
+   if(!opener){
+    opener=link;
+    intro.inert=true;
+    player.inert=false;
+    clearInterval(timer);
+    help.hidden=true;
+    movie.currentTime=0;
+    movie.muted=false;
+    movie.volume=1;
+    // Keep play in the click handler to retain the browser's audio permission.
+    movie.play().catch(error=>{if(error.name!=='AbortError')playbackHelp()});
+   }
+   player.scrollIntoView({block:'nearest',behavior:'instant'});
+   el('closeFilm').focus({preventScroll:true});
+  });
+ });
+ const examples=[
+  [identify(eventDefinition,{calendar_id:'work',event_id:'board'}),'Approve a change to one board meeting without granting access to the whole calendar.'],
+  [scenarios[0].target,'Check the same recipient against one company policy in Gmail and Microsoft Graph.'],
+  [scenarios[3].target,'Two agents can use the same invoice ID to take turns editing the file.'],
+  [scenarios[3].action,'Experimental action URI · Acme requires manager approval for refunds above $100.']
+ ];
+ const tabs=[...document.querySelectorAll('.uriChoices button:not(#cycle)')];
+ const cycle=el('cycle'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,timer,playing=!motion.matches;
+ function render(i){
+  index=i;
+  const [uri,caption]=examples[i];
+  tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
+  el('segments').replaceChildren(...uri.slice('idemify:'.length).split('/').map((part,j)=>{
+   const span=document.createElement('span');
+   span.style.setProperty('--i',j);
+   span.textContent=(j?'/':'')+part;
+   return span;
+  }));
+  el('purpose').textContent=caption;
+ }
+ function run(on){
+  playing=on;
+  clearInterval(timer);
+  cycle.textContent=on?'Ⅱ':'▶︎';
+  cycle.setAttribute('aria-label',(on?'Pause':'Play')+' URI examples');
+  if(on&&!document.hidden&&!opener)timer=setInterval(()=>render((index+1)%examples.length),5200);
+ }
+ tabs.forEach((tab,i)=>tab.onclick=()=>{run(false);render(i)});
+ cycle.onclick=()=>run(!playing);
+ motion.addEventListener('change',()=>run(false));
+ document.addEventListener('visibilitychange',()=>run(playing));
+ render(0);
+ run(playing);
+}
+showUriExamples();
+for(const [i,scenario] of scenarios.entries()){
+ el('request').add(new Option(scenario.title,String(i)));
+}
+function compareRoles(){
+ const row=scenarios[el('request').selectedIndex];
+ el('govTool').textContent=row.tool;
+ el('govAction').textContent=row.action||'Unmapped';
+ el('govKind').textContent=row.action?' · '+row.vocabulary:'';
+ el('govTarget').textContent=row.target;
+ el('decisions').replaceChildren();
+ for(const [agent,[decision,reason]] of Object.entries(row.decisions)){
+  const card=document.createElement('article'),heading=document.createElement('div');
+  const label=document.createElement('strong'),badge=document.createElement('span');
+  const detail=document.createElement('p');
+  heading.className='row';label.textContent=agent;
+  badge.className=decision;
+  badge.textContent={allow:'Allowed',ask:'Approval required',deny:'Denied'}[decision];
+  detail.textContent=reason;
+  heading.append(label,badge);card.append(heading,detail);
+  el('decisions').append(card);
+ }
+}
+el('request').onchange=compareRoles;
+compareRoles();
+</script>
+</html>

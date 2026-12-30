@@ -1,0 +1,27 @@
+{
+  "definition": "registry/taxonomies/mail/microsoft.com/mailbox.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1"
+      },
+      "expected": "idemify:mail/microsoft.com/mailboxes/id1"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "99"
+      },
+      "expected": "idemify:mail/microsoft.com/mailboxes/99"
+    },
+    {
+      "attributes": {},
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": ""
+      },
+      "error": true
+    }
+  ]
+}

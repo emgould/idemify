@@ -1,0 +1,13 @@
+taxonomy: "mail"
+provider: "microsoft.com"
+node: "folder"
+description: "Mail folder using provider ID, not well-known alias."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  folder_id:
+    description: "Authoritative folder id as raw string, not a display name or alias."
+template: "idemify:mail/microsoft.com/mailboxes/{mailbox_id}/folders/{folder_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/mailfolder"
+  - "https://learn.microsoft.com/en-us/graph/outlook-immutable-id"

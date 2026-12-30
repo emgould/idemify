@@ -1,0 +1,122 @@
+name: Coordination demos
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  showcase:
+    name: Real etcd and synthetic edits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Build the Rust gateway and export the registry
+        run: |
+          cargo fmt --manifest-path examples/etcd/Cargo.toml --check
+          cargo build --locked --manifest-path examples/etcd/Cargo.toml
+          python -m pip install ./tools/registry
+          idemify registry export --output registry.json
+          echo "PYTHONPATH=$PWD/sdk/python:$PWD/examples/etcd:$PWD/examples/cross-framework" >> "$GITHUB_ENV"
+          echo "DEMO_VENVS=$RUNNER_TEMP/envs" >> "$GITHUB_ENV"
+      - name: Install verified etcd 3.5.21
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --retry 3 -fsSL https://storage.googleapis.com/etcd/v3.5.21/etcd-v3.5.21-linux-amd64.tar.gz -o etcd.tar.gz
+          echo "adddda4b06718e68671ffabff2f8cee48488ba61ad82900e639d108f2148501c  etcd.tar.gz" | sha256sum -c -
+          tar xzf etcd.tar.gz etcd-v3.5.21-linux-amd64/etcd
+          echo "$RUNNER_TEMP/etcd-v3.5.21-linux-amd64" >> "$GITHUB_PATH"
+      - id: race
+        name: Race 16 clients across two gateways and test expiry and replay
+        run: python examples/etcd/demo.py
+      - id: langgraph
+        name: Compare unguarded writes with MCP versus LangGraph
+        run: |
+          bash examples/cross-framework/install.sh mcp langgraph
+          python examples/cross-framework/run.py langgraph
+      - id: authorization
+        name: Verify host permissions and MCP elicitation on synthetic calendar events
+        run: |
+          "$DEMO_VENVS/mcp/bin/python" -m unittest discover -s examples/authorization
+          "$DEMO_VENVS/mcp/bin/python" examples/authorization/run.py
+      - id: mail
+        name: Verify email recipient policy and one-time MCP approval
+        run: |
+          "$DEMO_VENVS/mcp/bin/python" -m unittest discover -s examples/mail-approval
+          "$DEMO_VENVS/mcp/bin/python" examples/mail-approval/run.py
+      - id: coding
+        name: Coordinate a disposable Python file across two MCP editor sessions
+        run: '"$DEMO_VENVS/mcp/bin/python" examples/coding-agents/run.py'
+      - uses: actions/setup-python@v6
+        id: hermes-python
+        with:
+          python-version: '3.14'
+          update-environment: false
+      - id: hermes
+        name: MCP versus Hermes Agent plugin discovery and dispatch
+        env:
+          HERMES_PYTHON: ${{ steps.hermes-python.outputs.python-path }}
+        run: |
+          bash examples/hermes/install.sh
+          python examples/cross-framework/run.py hermes
+      - id: openclaw
+        name: MCP versus OpenClaw plugin contract (TypeScript SDK)
+        run: |
+          npm --prefix sdk/typescript install --ignore-scripts --no-audit --no-fund
+          npm --prefix sdk/typescript run build
+          python examples/cross-framework/run.py openclaw
+      - id: crewai
+        name: MCP versus CrewAI tool
+        run: |
+          bash examples/cross-framework/install.sh crewai
+          python examples/cross-framework/run.py crewai
+      - id: graph
+        name: Microsoft Agent Framework independent Graph identity and same-item conflict
+        run: |
+          bash examples/cross-framework/install.sh microsoft-agent-framework
+          python examples/cross-framework/run.py microsoft-agent-framework
+      - id: gws
+        name: MCP versus Google Workspace CLI dry run
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gws" --ignore-scripts --no-audit --no-fund @googleworkspace/cli@0.22.5
+          node "$RUNNER_TEMP/gws/node_modules/@googleworkspace/cli/install.js"
+          PATH="$RUNNER_TEMP/gws/node_modules/.bin:$PATH" python examples/cross-framework/run.py google-workspace-cli
+      - id: n8n
+        name: Import and execute n8n workflow against MCP
+        run: |
+          mkdir -p "$RUNNER_TEMP/n8n"
+          cp examples/n8n/ci/package*.json "$RUNNER_TEMP/n8n/"
+          npm ci --prefix "$RUNNER_TEMP/n8n" --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+          (cd "$RUNNER_TEMP/n8n/node_modules/sqlite3" && node ../prebuild-install/bin.js -r napi)
+          PATH="$RUNNER_TEMP/n8n/node_modules/.bin:$PATH" python examples/cross-framework/run.py n8n
+      - name: Show observed outcomes
+        if: always()
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'REPORT'
+          ## Idemify coordination checks
+          Two independent Rust servers share a disposable etcd member. All edits use disposable test data.
+
+          | Test | Conditions required to pass | Result |
+          | --- | --- | --- |
+          | etcd | 1 grant, 15 conflicts, replay, expiry and stale release | ${{ steps.race.outcome }} |
+          | MCP and LangGraph | Both write unguarded. With a lock, one writes and the other gets a conflict. | ${{ steps.langgraph.outcome }} |
+          | MCP authorization | One-time and scoped approvals, revocation, cancellation and stale requests | ${{ steps.authorization.outcome }} |
+          | Mail recipients | Every To, Cc and Bcc address checked. One-time approval or rejection of the complete draft. | ${{ steps.mail.outcome }} |
+          | Coding agents (MCP sessions) | Blocked save leaves the file unchanged. After handoff, the peer sees the new source. Cancel and outside-edit checks pass. | ${{ steps.coding.outcome }} |
+          | Hermes Agent | Hermes discovers the plugin. The tool skips a conflicting rename and succeeds after release. | ${{ steps.hermes.outcome }} |
+          | OpenClaw registration harness | TypeScript tool skips a conflicting write and succeeds after release | ${{ steps.openclaw.outcome }} |
+          | CrewAI | Tool skips a conflicting write and succeeds after release | ${{ steps.crewai.outcome }} |
+          | Microsoft Agent Framework | Independent Graph ID succeeds. Same Graph ID conflicts until release. | ${{ steps.graph.outcome }} |
+          | Google Workspace CLI | Conflict blocks the command. After release the dry run produces a Drive PATCH. | ${{ steps.gws.outcome }} |
+          | n8n | Imported workflow reports conflict, then writes once after release | ${{ steps.n8n.outcome }} |
+          REPORT

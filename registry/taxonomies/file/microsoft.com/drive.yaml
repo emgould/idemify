@@ -1,0 +1,10 @@
+taxonomy: "file"
+provider: "microsoft.com"
+node: "drive"
+description: "OneDrive or SharePoint drive using authoritative ID."
+attributes:
+  drive_id:
+    description: "Authoritative drive id as raw string, not a display name or alias."
+template: "idemify:file/microsoft.com/drives/{drive_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/drive"

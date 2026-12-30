@@ -1,0 +1,16 @@
+{
+  "definition": "registry/taxonomies/calendar/google.com/event.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "calendar_id": "alice@example.com",
+        "event_id": "abc123"
+      },
+      "expected": "idemify:calendar/google.com/collections/alice%40example.com/events/abc123"
+    },
+    {
+      "attributes": {},
+      "error": true
+    }
+  ]
+}

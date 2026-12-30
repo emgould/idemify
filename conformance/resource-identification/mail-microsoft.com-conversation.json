@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/mail/microsoft.com/conversation.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "conversation_id": "id2"
+      },
+      "expected": "idemify:mail/microsoft.com/mailboxes/id1/conversations/id2"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "conversation_id": "99"
+      },
+      "expected": "idemify:mail/microsoft.com/mailboxes/id1/conversations/99"
+    },
+    {
+      "attributes": {
+        "conversation_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": "",
+        "conversation_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

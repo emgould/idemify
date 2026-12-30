@@ -1,0 +1,16 @@
+{
+  "definition": "registry/taxonomies/calendar/microsoft.com/collection.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "789",
+        "calendar_id": "cal/1"
+      },
+      "expected": "idemify:calendar/microsoft.com/mailboxes/789/collections/cal%2F1"
+    },
+    {
+      "attributes": {},
+      "error": true
+    }
+  ]
+}

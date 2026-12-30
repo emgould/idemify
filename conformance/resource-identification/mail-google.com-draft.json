@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/mail/google.com/draft.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "draft_id": "id2"
+      },
+      "expected": "idemify:mail/google.com/mailboxes/id1/drafts/id2"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "draft_id": "99"
+      },
+      "expected": "idemify:mail/google.com/mailboxes/id1/drafts/99"
+    },
+    {
+      "attributes": {
+        "draft_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": "",
+        "draft_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

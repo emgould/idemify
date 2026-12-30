@@ -1,0 +1,9 @@
+taxonomy: "mail"
+node: "recipient"
+description: "One outbound email destination, independent of the sending provider. Identifies the address, not a person, account or list membership."
+attributes:
+  address:
+    description: "Connector-resolved envelope address. Preserve the local part exactly, including dots, case and plus tags. Lowercase the ASCII DNS domain before identification. Fail closed on unresolved destinations."
+template: "idemify:mail/recipients/{address}"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc5321.html#section-2.3.11"

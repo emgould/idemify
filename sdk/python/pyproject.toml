@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idemify-ris"
+version = "0.1.0a1"
+license = "MIT"
+description = "Experimental Idemify resource identification SDK"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+py-modules = ["idemify", "idemify_cps"]
