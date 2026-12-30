@@ -4,7 +4,20 @@ This preview includes the registry, validation schemas, shared fixtures and four
 
 ## Start from a GitHub Release
 
-Download **all assets** from the same reviewed prerelease into an empty directory. Check VERSION and COMMIT against the chosen tag. Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. A checksum detects changed files. Verify the source of the checksum list separately.
+Download all attached files from one reviewed prerelease into an empty directory. Get the expected tag and full commit SHA from the reviewed source revision. For releases after `v0.1.0-alpha.1`, verify the signed checksum list with a current GitHub CLI before installing anything. Replace the two placeholders below with those independently reviewed values.
+
+```sh
+tag='<release tag>'
+commit='<full commit SHA>'
+gh attestation verify SHA256SUMS --repo emgould/idemify \
+  --bundle provenance.sigstore.json --deny-self-hosted-runners \
+  --signer-workflow emgould/idemify/.github/workflows/check.yml \
+  --source-ref "refs/tags/$tag" --source-digest "$commit"
+```
+
+Stop if the bundle is missing or verification fails. The first preview, `v0.1.0-alpha.1`, predates signing. For that version, verify the checksum list independently.
+
+Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Check VERSION and COMMIT against the reviewed tag and commit. Only install files listed in the verified manifest, and stop on any mismatch.
 
 Install the Python wheel in a virtual environment and load the local snapshot:
 
