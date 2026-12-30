@@ -8,8 +8,8 @@
     "prepack": "npm run build"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
-    "@types/node": "^22.0.0"
+    "typescript": "^7.1.2",
+    "@types/node": "^26.6.12"
   },
   "version": "0.1.0-alpha.1",
   "license": "MIT",
