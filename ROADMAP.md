@@ -1,6 +1,6 @@
 # Idemify roadmap
 
-The first release target is **v0.1.0-alpha.1**. The developer alpha will let independent teams test resource identity and coordination across tools. APIs and registry definitions can still change.
+The [developer alpha](https://github.com/emgould/idemify/releases) lets independent teams test resource identity and coordination across tools. APIs and registry definitions can still change.
 
 ## Available in source
 
