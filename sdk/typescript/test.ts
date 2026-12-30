@@ -2,7 +2,7 @@ import {strictJSON} from "./strict-json.js";
 import {readFileSync, readdirSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
-import {identify, Registry, RisError} from "./index.js";
+import {Registry, RisError} from "./index.js";
 const root=new URL("../../../",import.meta.url);
 const registry=Registry.load(fileURLToPath(new URL("registry.json",root)));
 const dir=new URL("registry-vectors/",root);
