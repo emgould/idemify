@@ -1,0 +1,26 @@
+#!/bin/sh
+# Linux CI adapter for the two CLI operations in examples/n8n/run.py.
+set -eu
+version=2.50.22
+image="n8nio/n8n:$version@sha256:a5f07a6d11c071294a9b54e1401e9247b603bf554b077b14b78c13c49445f25b"
+if [ "$(id -u)" = 0 ]; then
+    echo "Run the demo as a non-root user." >&2
+    exit 1
+fi
+if [ "${1:-}" = --prepare-demo ]; then
+    docker pull "$image"
+    docker run --rm --network none --entrypoint n8n "$image" --version | grep -Fx "$version"
+    exit 0
+fi
+case "${1:-}" in
+    import:workflow|execute) ;;
+    *) echo "Only demo import and execution are supported." >&2; exit 2 ;;
+esac
+profile=${N8N_USER_FOLDER:?Run through examples/cross-framework/run.py}
+[ "$profile" = "$HOME" ] && [ -f "$profile/workflow.json" ] || exit 2
+exec docker run --rm --pull=never --network host --cap-drop=ALL \
+    --security-opt=no-new-privileges --user "$(id -u):$(id -g)" \
+    --mount "type=bind,src=$profile,dst=$profile" \
+    -e HOME -e N8N_USER_FOLDER -e N8N_DIAGNOSTICS_ENABLED \
+    -e N8N_VERSION_NOTIFICATIONS_ENABLED -e N8N_TEMPLATES_ENABLED \
+    -e N8N_PERSONALIZATION_ENABLED --entrypoint n8n "$image" "$@"

@@ -32,7 +32,7 @@ Add the dependencies below and pass one or more names to the runner. Each run re
 | [microsoft-agent-framework](../microsoft-agent-framework/README.md) | `bash examples/cross-framework/install.sh microsoft-agent-framework` | Graph DriveItem tool and independent identity control |
 | [openclaw](../openclaw/README.md) | Build the TypeScript SDK with Node 24 | Plugin registration contract and tool execution |
 | [google-workspace-cli](../google-workspace-cli/README.md) | Community gws 0.22.5 on PATH | Validated dry-run PATCH |
-| [n8n](../n8n/README.md) | n8n 2.21.0 CLI on PATH | Local workflow import and execution |
+| [n8n](../n8n/README.md) | n8n 2.50.22 CLI on PATH or the Linux Docker wrapper | Local workflow import and execution |
 
 ```sh
 python examples/cross-framework/run.py langgraph hermes crewai openclaw microsoft-agent-framework google-workspace-cli n8n

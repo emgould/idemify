@@ -94,11 +94,9 @@ jobs:
       - id: n8n
         name: Import and execute n8n workflow against MCP
         run: |
-          mkdir -p "$RUNNER_TEMP/n8n"
-          cp examples/n8n/ci/package*.json "$RUNNER_TEMP/n8n/"
-          npm ci --prefix "$RUNNER_TEMP/n8n" --ignore-scripts --legacy-peer-deps --no-audit --no-fund
-          (cd "$RUNNER_TEMP/n8n/node_modules/sqlite3" && node ../prebuild-install/bin.js -r napi)
-          PATH="$RUNNER_TEMP/n8n/node_modules/.bin:$PATH" python examples/cross-framework/run.py n8n
+          export PATH="$PWD/examples/n8n/ci:$PATH"
+          n8n --prepare-demo
+          python examples/cross-framework/run.py n8n
       - name: Show observed outcomes
         if: always()
         run: |
