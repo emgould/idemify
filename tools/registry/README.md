@@ -15,7 +15,7 @@ Clone downloads the repository, checks out the selected ref and prints its resol
 
 The CLI validates standalone leaves using JSON Schema plus cross-field checks and runs shared JSON vectors. YAML uses a restricted string-only scalar subset; no tags, aliases, merge keys or duplicate keys. The schema and encoding profile are draft, not released standards. Normalization is rejected until a vocabulary is implemented. Structural checks and synthetic vectors do not prove provider identity. The four SDKs still have limited loaders and their original shared prototype suite; full cross-language registry coverage remains pending.
 
-ADR-028 implementation: conventional YAML sources, offline `idemify registry export --output registry.json`, JSON snapshot SDK loaders and shared CI artifact are implemented in draft. To run SDK conformance locally, export with `--vectors-output registry-vectors` as well. See [snapshot contract](../../registry/SNAPSHOT.md). Strict SDK validation parity and permanent release publishing remain pending.
+[ADR-028](../../decisions/ADR-028.md) implementation: conventional YAML sources, offline `idemify registry export --output registry.json`, JSON snapshot SDK loaders and shared CI artifact are implemented in draft. To run SDK conformance locally, export with `--vectors-output registry-vectors` as well. See [snapshot contract](../../registry/SNAPSHOT.md). Strict SDK validation parity and permanent release publishing remain pending.
 
 ## Browse the taxonomy
 

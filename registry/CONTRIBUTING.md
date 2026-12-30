@@ -18,6 +18,6 @@ If a change alters which resources share a key, follow the [identity migration s
 
 Developer-preview CLI: registry clone, new, validate, test, diff, contribute. See [commands](../tools/registry/README.md). Contribute validates and prepares a manual issue or PR; it does not submit one. Contribution must be explicit and authorized; never upload private definitions or data automatically. No registry server or runtime dependency is required.
 
-ADR-028 implementation: conventional YAML sources, offline `idemify registry export --output registry.json`, JSON snapshot SDK loaders and shared CI artifact are implemented in draft. To run SDK conformance locally, export with `--vectors-output registry-vectors` as well. See [snapshot contract](SNAPSHOT.md). See the [release guide](../RELEASE.md) for snapshot distribution.
+[ADR-028](../decisions/ADR-028.md) implementation: conventional YAML sources, offline `idemify registry export --output registry.json`, JSON snapshot SDK loaders and shared CI artifact are implemented in draft. To run SDK conformance locally, export with `--vectors-output registry-vectors` as well. See [snapshot contract](SNAPSHOT.md). See the [release guide](../RELEASE.md) for snapshot distribution.
 
 After adding, changing or removing definitions, regenerate the catalog with `idemify registry catalog --markdown > registry/CATALOG.md`. CI checks it against validated source definitions. The catalog is a derived view, never an identity input.
