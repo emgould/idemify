@@ -1,6 +1,6 @@
 # JSON registry snapshot — draft 0.1
 
-ADR-028 implementation profile. One UTF-8 JSON object with exactly two fields: format (literal idemify-registry-0.1) and definitions (nonempty array of standalone resource definitions). See schemas/registry-snapshot.schema.json. Selectors (taxonomy, optional provider, node) must be unique. Missing provider is distinct from a provider string; empty/null provider is invalid. Export preserves all semantic fields. Source comments are omitted.
+[ADR-028](../decisions/ADR-028.md) implementation profile. One UTF-8 JSON object with exactly two fields: format (literal idemify-registry-0.1) and definitions (nonempty array of standalone resource definitions). See schemas/registry-snapshot.schema.json. Selectors (taxonomy, optional provider, node) must be unique. Missing provider is distinct from a provider string; empty/null provider is invalid. Export preserves all semantic fields. Source comments are omitted.
 
 Exporter byte profile: sort definitions by taxonomy, provider (absent sorts as empty), node; recursively sort object keys by Unicode code point; Python json.dumps ensure_ascii=True, compact separators, no nonfinite values, one final LF. This is the founding exporter reproducibility profile, not RFC 8785 or a canonical resource identifier rule. Consumers need not require exact serialization. Snapshot format version is not a registry content version; pin source commits or exact snapshot bytes separately.
 

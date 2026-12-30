@@ -19,6 +19,6 @@ See [workspace acceptance exercise](WORKSPACE-VALIDATION.md) for draft Google an
 
 ## Authoring and distribution
 
-[ADR-028](../decisions/DECISIONS.md#adr-028--separate-registry-authoring-from-portable-distribution) establishes restricted YAML source definitions and validated deterministic JSON snapshots for SDK consumption. Local and private registries can export offline; no central service is required. Export tooling and snapshot-based SDK loading are implemented in draft.
+[ADR-028](../decisions/ADR-028.md) establishes restricted YAML source definitions and validated deterministic JSON snapshots for SDK consumption. Local and private registries can export offline; no central service is required. Export tooling and snapshot-based SDK loading are implemented in draft.
 
-ADR-028 implementation: conventional YAML sources, offline `idemify registry export --output registry.json`, JSON snapshot SDK loaders and shared CI artifact are implemented in draft. To run SDK conformance locally, export with `--vectors-output registry-vectors` as well. See [snapshot contract](SNAPSHOT.md). See [release assets](../RELEASE.md) for versioned snapshots and checksums.
+[ADR-028](../decisions/ADR-028.md) implementation: conventional YAML sources, offline `idemify registry export --output registry.json`, JSON snapshot SDK loaders and shared CI artifact are implemented in draft. To run SDK conformance locally, export with `--vectors-output registry-vectors` as well. See [snapshot contract](SNAPSHOT.md). See [release assets](../RELEASE.md) for versioned snapshots and checksums.
