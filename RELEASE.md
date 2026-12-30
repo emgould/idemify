@@ -35,7 +35,7 @@ Expected output is `idemify:file/google.com/items/abc`. This runs offline and ne
 | Asset | Use |
 |---|---|
 | registry.json, schemas and registry-vectors archive | Pin the same snapshot for all participants. Its internal format version is independent of the release tag. |
-| Python wheel | Includes idemify and idemify_cps. Python spells alpha.1 as a1. |
+| Python wheel | Includes idemify and idemify_cps. Python spells alpha.2 as a2. |
 | npm .tgz | Install with `npm install ./idemify-ris-*.tgz`. Import @idemify/ris or @idemify/ris/cps. |
 | Go .tar.gz | Extract and use a local replace for github.com/emgould/idemify/sdk/go pointing to the extracted go directory. |
 | Rust .crate files | Extract each as a gzip tar archive and use local Cargo path dependencies for idemify-ris and idemify-cps. |

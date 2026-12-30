@@ -30,7 +30,7 @@ key = d.identify({"file_id": "abc"})
 
 Strict JSON parsing now rejects duplicate decoded object names, unpaired Unicode surrogates, malformed JSON and excessive nesting (64 levels) using native parsers plus checks. Shared raw JSON fixtures: conformance/snapshot-json.json. All four SDKs follow the [snapshot whitespace rules](../registry/SNAPSHOT.md). The exporter and SDKs share syntax tests for URI references. Rust adds serde (already transitive through serde_json) for duplicate-aware deserialization.
 
-## Local packages and executable examples (0.1.0-alpha.1)
+## Local packages and executable examples (0.1.0-alpha.2)
 
 Python: pip install ./sdk/python. Rust: path dependency idemify-ris = { path = "sdk/rust" }. Go: module github.com/emgould/idemify/sdk/go (local replace for development). TypeScript: cd sdk/typescript && npm install && npm pack (private package, no publication). Package names are provisional and availability on public registries is not verified. No snapshot is embedded; callers choose their own snapshot.
 

@@ -1,6 +1,6 @@
 # Developer alpha launch checklist
 
-Target **v0.1.0-alpha.1**. This is a developer evaluation of the draft contracts. See the [roadmap](ROADMAP.md) for beta and stable criteria. This page records the plan. A checkbox requires human confirmation before launch.
+Use the version in [VERSION](VERSION) for the next developer preview. This is a developer evaluation of the draft contracts. See the [roadmap](ROADMAP.md) for beta and stable criteria. This page records the plan. A checkbox requires human confirmation before launch.
 
 ## Before freezing the source
 
@@ -52,7 +52,7 @@ Checks covers the registry, four SDKs, cross-language interoperability, server, 
 
 - [ ] Protect version tags. Confirm VERSION and SDK package versions agree. Create the exact reviewed version tag on the new repository only after launch approval.
 - [ ] The [Checks workflow](.github/workflows/check.yml) builds from a tracked checkout, runs the suites, verifies the packages and uploads the Linux bundle. A matching version tag push creates a **draft prerelease** only after the suites and both platform builds pass. Pull requests and manual checks cannot publish a release.
-- [ ] Verify the draft tag, COMMIT, checksums, license, package contents and limitations. Approve publication manually. Do not move an existing tag. If corrections are needed, prepare a new alpha version.
+- [ ] Verify the draft tag, COMMIT, [signed provenance and checksums](RELEASE.md), license, package contents and limitations. Confirm release immutability is enabled. Approve publication manually. Do not move an existing tag. If corrections are needed, prepare a new alpha version.
 - [ ] Confirm a fresh user can follow RELEASE.md. GitHub release downloads are the first channel. No npm, PyPI, crates.io, Go module tag or container registry publication is automated.
 
 ## Search and discovery

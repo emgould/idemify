@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "idemify-registry-dev"
-version = "0.1.0a1"
+version = "0.1.0a2"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0.5,<7", "jsonschema>=4.26.0,<5"]
