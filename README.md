@@ -18,19 +18,15 @@
 
 **Identify. Authorize. Coordinate.**
 
-The [corporate governance pilot](examples/governance/README.md) explores how different tools can identify the same action and apply one company policy.
+Idemify gives agents and applications a common way to **identify the same resource or action across different tools**. With a shared identifier, they can check permissions, share what they’re working on, and coordinate changes.
 
-Can an assistant move one meeting without permission to edit the entire calendar? What if another assistant tries to change it at the same time?
-
-Idemify gives independent agents and applications a common way to **identify the same resource, share what they’re working on, and coordinate changes**. Your app can use that same resource ID to check permissions and [ask for approval over MCP](examples/authorization/README.md), even with just one agent.
+For example, two assistants can recognize the same meeting even when one uses a calendar API and the other uses an MCP connector. Your app can use the meeting’s identifier to [request approval for a single change](examples/authorization/README.md). If both assistants try to reschedule it at once, they can use that same identifier to [take turns](#coordinate).
 
 Our goal is a **free, open, community-driven standard** that works across operating systems, languages, and vendors. Teams can define their own resources and choose their coordination provider. No central Idemify service is required.
 
 **[Explore Examples](#reference-implementations)** · [How to prevent two AI agents from editing the same file](docs/agent-coordination.md) · [Agent instructions](AGENTS.md) · [Portable skill for Codex and Claude Code](.agents/skills/idemify/SKILL.md)
 
 [![Many agents. One language. Four bots use shared Idemify URIs to identify a send action, a file and a calendar event. Watch the film.](assets/idemify-agents.gif)](assets/idemify.mp4)
-
-In the [governance example](examples/governance/README.md), the Gmail and Microsoft Graph connectors use different commands to send email. Both map to `idemify:action/mail/send`, so one policy can cover both tools.
 
 **[Watch or download the film (MP4)](assets/idemify.mp4)**
 
@@ -119,6 +115,8 @@ Idemify maintains these examples independently. Inclusion does not imply vendor 
 | [Google Workspace CLI](examples/google-workspace-cli/README.md) | Python | Preview a Drive update with `gws --dry-run` after acquiring a lock. |
 | [n8n](examples/n8n/README.md) | Workflow JSON + Python | Import a workflow and run a guarded rename through a local HTTP bridge. |
 | [Phanify](examples/phanify/README.md) | Python | Reserve a Drive file before starting an agent chat over MCP. |
+
+In the [governance example](examples/governance/README.md), the Gmail and Microsoft Graph connectors use different commands to send email. Both map to `idemify:action/mail/send`, so one policy can cover both tools.
 
 ## Try it locally
 
