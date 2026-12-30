@@ -36,13 +36,13 @@ A fresh repository starts with an empty GitHub PR and issue list. Replacing the 
 
 Checks covers the registry, four SDKs, cross-language interoperability, server, Docker, Phanify simulation and package jobs. The platform badge describes the standard. Idemify is platform agnostic. The current package jobs verify builds on Linux and macOS. Docker verification runs on Linux. The license badge links to the MIT terms.
 
-- [ ] Once public, run CodeQL and Scorecard on main. Review the reports. The workflows skip private repositories. Replace the pending README entries only after reports exist. Use the final repository owner and name.
+- [x] Reviewed the public CodeQL and Scorecard runs on `main` and activated both README badges.
 - [ ] Register Idemify at [OpenSSF Best Practices](https://www.bestpractices.dev/) and use its own numeric project ID in both places below. An assessment can be in progress. Do not claim passing status manually.
 - [ ] Verify badge images and destinations in a signed-out browser.
 
 ```markdown
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/emgould/idemify/badge)](https://scorecard.dev/viewer/?uri=github.com/emgould/idemify)
-[![CodeQL](https://github.com/emgould/idemify/actions/workflows/codeql.yml/badge.svg)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
+[![CodeQL](https://github.com/emgould/idemify/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/emgould/idemify/actions/workflows/codeql.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/PROJECT_ID/badge)](https://www.bestpractices.dev/projects/PROJECT_ID)
 ```
 
