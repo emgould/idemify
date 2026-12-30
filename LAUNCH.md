@@ -48,6 +48,8 @@ Checks covers the registry, four SDKs, cross-language interoperability, server, 
 
 ## Cut the prerelease
 
+- [ ] Write a [changelog](CHANGELOG.md) section headed `## <exact VERSION>` for this release. Summarize changes, upgrade impact and limitations. Identify every publicly known runtime vulnerability fixed in Idemify with its assigned CVE or equivalent identifier. Review the generated RELEASE-NOTES.md before publication.
+
 - [ ] Protect version tags. Confirm VERSION and SDK package versions agree. Create the exact reviewed version tag on the new repository only after launch approval.
 - [ ] The [Checks workflow](.github/workflows/check.yml) builds from a tracked checkout, runs the suites, verifies the packages and uploads the Linux bundle. A matching version tag push creates a **draft prerelease** only after the suites and both platform builds pass. Pull requests and manual checks cannot publish a release.
 - [ ] Verify the draft tag, COMMIT, checksums, license, package contents and limitations. Approve publication manually. Do not move an existing tag. If corrections are needed, prepare a new alpha version.
