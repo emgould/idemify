@@ -25,7 +25,7 @@ The social image ships as a checked-in PNG. Run `python site/card.py` after inst
 
 ## Opening film
 
-The site and [repository README](../README.md) use [the same MP4](../assets/idemify.mp4). The [film source and render instructions](film/README.md) are maintained here. Only the finished MP4 ships with the website.
+The site and [repository README](../README.md) use [the same MP4](../assets/idemify.mp4). The build copies the finished video directly into the published site.
 
 ## Browser checks
 

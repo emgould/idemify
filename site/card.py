@@ -32,6 +32,6 @@ with sync_playwright() as playwright:
         ctx.fillText('idemify:file/google.com/items/abc', 84, 535)
         return canvas.toDataURL()
     }""", [b64encode(Path(f).read_bytes()).decode() for f in
-           ('assets/logo.svg', 'site/film/Inter_700Bold.ttf')])
+           ('assets/logo.svg', 'site/fonts/Inter_700Bold.ttf')])
     Path('site/social.png').write_bytes(b64decode(data.split(',')[1]))
     browser.close()
