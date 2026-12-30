@@ -1,0 +1,1280 @@
+[
+  {
+    "name": "valid",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "wrong format",
+    "snapshot": {
+      "format": "future",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "empty",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": []
+    },
+    "error": true
+  },
+  {
+    "name": "duplicate",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        },
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "missing_description",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": null,
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "unknown_field",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "extra": true
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "bad_provider",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "provider": null
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "empty_provider",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "provider": ""
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "bad_node",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "Bad",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "bad_template",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/prefix-{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "dot_segment",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/../{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "empty_segment",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test//{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "missing_slot",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "normalization",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID",
+              "normalization": [
+                "lower"
+              ]
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "unknown_attribute_field",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID",
+              "extra": true
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "bad_reference",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "not a URI"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "attr-next-line",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "\u0085"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "desc-file-separator",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": " \u001c",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "desc-bom",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": " \ufeff",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-nbsp",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\u00a0b"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-vertical-tab",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\u000bb"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-ideographic-space",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\u3000b"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-next-line",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\u0085b"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-bom",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\ufeffb"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-unit-separator",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\u001fb"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "reference-percent-encoded",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a%20b"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-opaque",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "urn:example:a%2Fb"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-userinfo",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://a:b@host.example:8443/path?q=x/y?z#frag"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-ipv6",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "http://[2001:db8::1]/"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-ipv6-full",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "http://[1:2:3:4:5:6:7:8]"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-ipv4-tail",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "http://[::ffff:192.0.2.128]:80"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-future",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "x://[vF.a:b]/"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-empty-path",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "custom:"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-empty-authority",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "file:///tmp/example"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-utf8-encoded",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/%C3%A9"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-path",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "x:/a//b?#"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-mailto",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "mailto:info@example.org"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "uri-percent",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/%"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-hex",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "urn:foo%XX"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-short-escape",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "x:?q=%2"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-bad-port",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org:abc/"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-bad-user",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://user@@host"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-bracket",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "http://[::1"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-bad-compression",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "http://[1::2::3]"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-ipv6-overflow",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "x://[1:2:3:4:5:6:7:8:9]"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-ipv4-overflow",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "x://[::ffff:256.0.0.1]"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-bare-ipv6",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "http://::1/"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-iri",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/\u00e9"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-fragment",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "x:a#b#c"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-backslash",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/a\\b"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-control",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "urn:a\u0000b"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-newline",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "urn:a\n"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-relative",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "//example.org/a"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-braces",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/{id}"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "uri-query-bracket",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "references": [
+            "https://example.org/?q=[]"
+          ]
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "provider-newline",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}",
+          "provider": "item\n"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "node-newline",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item\n",
+          "description": "Test resource",
+          "attributes": {
+            "id": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "attribute-newline",
+    "snapshot": {
+      "format": "idemify-registry-0.1",
+      "definitions": [
+        {
+          "taxonomy": "test",
+          "node": "item",
+          "description": "Test resource",
+          "attributes": {
+            "id\n": {
+              "description": "ID"
+            }
+          },
+          "template": "idemify:test/items/{id}"
+        }
+      ]
+    },
+    "error": true
+  }
+]

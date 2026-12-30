@@ -1,0 +1,11 @@
+{
+  "definition": "registry/taxonomies/mail/recipient.yaml",
+  "cases": [
+    {"attributes": {"address": "alex@example.org"}, "expected": "idemify:mail/recipients/alex%40example.org"},
+    {"attributes": {"address": "Alex+sales@example.org"}, "expected": "idemify:mail/recipients/Alex%2Bsales%40example.org"},
+    {"attributes": {"address": "alex%40team@example.org"}, "expected": "idemify:mail/recipients/alex%2540team%40example.org"},
+    {"attributes": {}, "error": true},
+    {"attributes": {"address": ""}, "error": true},
+    {"attributes": {"address": "alex@example.org", "cc": "other@example.org"}, "error": true}
+  ]
+}

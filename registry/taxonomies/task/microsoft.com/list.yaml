@@ -1,0 +1,12 @@
+taxonomy: "task"
+provider: "microsoft.com"
+node: "list"
+description: "Microsoft To Do list using provider ID."
+attributes:
+  account_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  list_id:
+    description: "Authoritative list id as raw string, not a display name or alias."
+template: "idemify:task/microsoft.com/accounts/{account_id}/lists/{list_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/todotasklist"

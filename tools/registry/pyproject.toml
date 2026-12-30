@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idemify-registry-dev"
+version = "0.1.0a1"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6,<7", "jsonschema>=4.22,<5"]
+
+[project.scripts]
+idemify = "registry_cli:main"
+
+[tool.setuptools]
+py-modules = ["registry_cli"]

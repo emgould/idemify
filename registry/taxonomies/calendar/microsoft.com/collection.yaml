@@ -1,0 +1,12 @@
+taxonomy: "calendar"
+provider: "microsoft.com"
+node: "collection"
+description: "Microsoft calendar collection scoped to authoritative mailbox; tenant and cloud scoping remain open."
+attributes:
+  mailbox_id:
+    description: "Authoritative mailbox identity; cross-tenant/cloud resolution pending."
+  calendar_id:
+    description: "Authoritative calendar ID, not a local alias."
+template: "idemify:calendar/microsoft.com/mailboxes/{mailbox_id}/collections/{calendar_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/calendar"

@@ -1,0 +1,13 @@
+taxonomy: "mail"
+provider: "microsoft.com"
+node: "message"
+description: "Exchange message including draft state; use immutable ID; archive/export boundaries may change identity."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  immutable_message_id:
+    description: "Authoritative immutable message id as raw string, not a display name or alias."
+template: "idemify:mail/microsoft.com/mailboxes/{mailbox_id}/messages/{immutable_message_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/message"
+  - "https://learn.microsoft.com/en-us/graph/outlook-immutable-id"

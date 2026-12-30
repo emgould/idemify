@@ -1,0 +1,12 @@
+taxonomy: "file"
+provider: "google.com"
+node: "document-tab"
+description: "Docs tab ID within document, not tab title."
+attributes:
+  file_id:
+    description: "Authoritative file id as raw string, not a display name or alias."
+  tab_id:
+    description: "Authoritative tab id as raw string, not a display name or alias."
+template: "idemify:file/google.com/document-tabs/{file_id}/{tab_id}"
+references:
+  - "https://developers.google.com/workspace/docs/api/how-tos/tabs"

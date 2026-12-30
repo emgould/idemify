@@ -1,0 +1,13 @@
+taxonomy: "contacts"
+provider: "microsoft.com"
+node: "contact"
+description: "Saved Outlook contact, not the person described; immutable ID within mailbox."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  immutable_contact_id:
+    description: "Authoritative immutable contact id as raw string, not a display name or alias."
+template: "idemify:contacts/microsoft.com/mailboxes/{mailbox_id}/contacts/{immutable_contact_id}"
+references:
+  - "https://learn.microsoft.com/en-us/graph/api/resources/contact"
+  - "https://learn.microsoft.com/en-us/graph/outlook-immutable-id"

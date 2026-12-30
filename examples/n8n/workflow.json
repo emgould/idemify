@@ -1,0 +1,25 @@
+{
+  "id": "IdemifyLocalDemo",
+  "name": "Idemify - guarded synthetic Drive rename",
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "nodes": [
+    {
+      "id": "fc1b2d0c-5931-43df-9f91-50004579b268",
+      "name": "Run example", "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1, "position": [0, 0], "parameters": {}
+    },
+    {
+      "id": "1e982902-4884-416e-b366-69254664ffea",
+      "name": "Guarded rename", "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2, "position": [260, 0],
+      "parameters": {
+        "method": "POST", "url": "http://127.0.0.1:8787/rename",
+        "sendBody": true, "specifyBody": "json",
+        "jsonBody": "{\"file_id\":\"abc\",\"name\":\"n8n budget\"}",
+        "options": {"timeout": 10000}
+      }
+    }
+  ],
+  "connections": {"Run example": {"main": [[{"node":"Guarded rename","type":"main","index":0}]]}}
+}

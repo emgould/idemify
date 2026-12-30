@@ -1,0 +1,12 @@
+taxonomy: "mail"
+provider: "google.com"
+node: "label"
+description: "Gmail label, not a folder or label display name."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  label_id:
+    description: "Authoritative label id as raw string, not a display name or alias."
+template: "idemify:mail/google.com/mailboxes/{mailbox_id}/labels/{label_id}"
+references:
+  - "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels"

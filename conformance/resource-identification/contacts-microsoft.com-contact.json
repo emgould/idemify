@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/contacts/microsoft.com/contact.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "immutable_contact_id": "id2"
+      },
+      "expected": "idemify:contacts/microsoft.com/mailboxes/id1/contacts/id2"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "immutable_contact_id": "99"
+      },
+      "expected": "idemify:contacts/microsoft.com/mailboxes/id1/contacts/99"
+    },
+    {
+      "attributes": {
+        "immutable_contact_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": "",
+        "immutable_contact_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "definition": "registry/taxonomies/file/microsoft.com/drive.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "drive_id": "id1"
+      },
+      "expected": "idemify:file/microsoft.com/drives/id1"
+    },
+    {
+      "attributes": {
+        "drive_id": "99"
+      },
+      "expected": "idemify:file/microsoft.com/drives/99"
+    },
+    {
+      "attributes": {},
+      "error": true
+    },
+    {
+      "attributes": {
+        "drive_id": ""
+      },
+      "error": true
+    }
+  ]
+}

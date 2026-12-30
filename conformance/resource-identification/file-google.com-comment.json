@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/file/google.com/comment.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "file_id": "id1",
+        "comment_id": "id2"
+      },
+      "expected": "idemify:file/google.com/comments/id1/id2"
+    },
+    {
+      "attributes": {
+        "file_id": "id1",
+        "comment_id": "99"
+      },
+      "expected": "idemify:file/google.com/comments/id1/99"
+    },
+    {
+      "attributes": {
+        "comment_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "file_id": "",
+        "comment_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

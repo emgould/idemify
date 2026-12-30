@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/task/microsoft.com/list.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "account_id": "id1",
+        "list_id": "id2"
+      },
+      "expected": "idemify:task/microsoft.com/accounts/id1/lists/id2"
+    },
+    {
+      "attributes": {
+        "account_id": "id1",
+        "list_id": "99"
+      },
+      "expected": "idemify:task/microsoft.com/accounts/id1/lists/99"
+    },
+    {
+      "attributes": {
+        "list_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "account_id": "",
+        "list_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

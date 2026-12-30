@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/file/google.com/document-tab.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "file_id": "id1",
+        "tab_id": "id2"
+      },
+      "expected": "idemify:file/google.com/document-tabs/id1/id2"
+    },
+    {
+      "attributes": {
+        "file_id": "id1",
+        "tab_id": "99"
+      },
+      "expected": "idemify:file/google.com/document-tabs/id1/99"
+    },
+    {
+      "attributes": {
+        "tab_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "file_id": "",
+        "tab_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

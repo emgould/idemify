@@ -1,0 +1,674 @@
+openapi: 3.1.0
+info:
+  title: Idemify Coordination Protocol
+  version: 0.1.0-draft
+  description: Proposed HTTP binding. Read CPS-HTTP.md for lifecycle, replay and stream semantics.
+paths:
+  /v0/namespaces/{namespace}/locks:
+    post:
+      operationId: acquire
+      security:
+      - NamespaceToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: Idempotency-Key
+        required: true
+        schema:
+          $ref: '#/components/schemas/Token'
+        in: header
+      responses:
+        '201':
+          description: Committed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grant'
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+        '410':
+          $ref: '#/components/responses/replay_expired'
+        '422':
+          $ref: '#/components/responses/request_mismatch'
+        '409':
+          $ref: '#/components/responses/conflict'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Acquire'
+  /v0/namespaces/{namespace}/lock-batches:
+    post:
+      operationId: acquire_many
+      security:
+      - NamespaceToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: Idempotency-Key
+        required: true
+        schema:
+          $ref: '#/components/schemas/Token'
+        in: header
+      responses:
+        '201':
+          description: Committed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Batch'
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+        '410':
+          description: Recovery only. Release surviving records and abandon the batch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchRecovery'
+        '422':
+          $ref: '#/components/responses/request_mismatch'
+        '409':
+          $ref: '#/components/responses/conflict'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcquireMany'
+  /v0/namespaces/{namespace}/activities:
+    post:
+      operationId: declare
+      security:
+      - NamespaceToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: Idempotency-Key
+        required: true
+        schema:
+          $ref: '#/components/schemas/Token'
+        in: header
+      responses:
+        '201':
+          description: Committed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grant'
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+        '410':
+          $ref: '#/components/responses/replay_expired'
+        '422':
+          $ref: '#/components/responses/request_mismatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Declare'
+  /v0/namespaces/{namespace}/records/{record_id}/renew:
+    post:
+      operationId: renew
+      security:
+      - NamespaceToken: []
+        OwnershipToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: record_id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: Idempotency-Key
+        required: true
+        schema:
+          $ref: '#/components/schemas/Token'
+        in: header
+      responses:
+        '200':
+          description: Committed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+        '404':
+          $ref: '#/components/responses/inactive_record'
+        '410':
+          $ref: '#/components/responses/replay_expired'
+        '422':
+          $ref: '#/components/responses/request_mismatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Renew'
+  /v0/namespaces/{namespace}/records/{record_id}/payload:
+    post:
+      operationId: update
+      security:
+      - NamespaceToken: []
+        OwnershipToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: record_id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: Idempotency-Key
+        required: true
+        schema:
+          $ref: '#/components/schemas/Token'
+        in: header
+      responses:
+        '200':
+          description: Committed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+        '404':
+          $ref: '#/components/responses/inactive_record'
+        '410':
+          $ref: '#/components/responses/replay_expired'
+        '422':
+          $ref: '#/components/responses/request_mismatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Update'
+  /v0/namespaces/{namespace}/records/{record_id}/release:
+    post:
+      operationId: release
+      security:
+      - NamespaceToken: []
+        OwnershipToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: record_id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      - name: Idempotency-Key
+        required: true
+        schema:
+          $ref: '#/components/schemas/Token'
+        in: header
+      responses:
+        '204':
+          description: Committed
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+        '404':
+          $ref: '#/components/responses/inactive_record'
+        '410':
+          $ref: '#/components/responses/replay_expired'
+        '422':
+          $ref: '#/components/responses/request_mismatch'
+  /v0/namespaces/{namespace}/inspect:
+    post:
+      operationId: inspect
+      security:
+      - NamespaceToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      responses:
+        '200':
+          description: Current authorized state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Observe'
+  /v0/namespaces/{namespace}/watch:
+    post:
+      operationId: watch
+      security:
+      - NamespaceToken: []
+      parameters:
+      - name: namespace
+        required: true
+        schema:
+          type: string
+          format: uuid
+        in: path
+      responses:
+        '200':
+          description: Current authorized state
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: Each snapshot event carries one Snapshot JSON object. See CPS-HTTP.md.
+        '400':
+          $ref: '#/components/responses/invalid_request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/rate_limited'
+        '503':
+          $ref: '#/components/responses/unavailable'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Observe'
+components:
+  securitySchemes:
+    NamespaceToken:
+      type: http
+      scheme: bearer
+    OwnershipToken:
+      type: apiKey
+      name: Ownership-Token
+      in: header
+  schemas:
+    Key:
+      type: string
+      minLength: 1
+      maxLength: 2048
+    Token:
+      type: string
+      minLength: 64
+      maxLength: 64
+      pattern: ^[a-f0-9]{64}$
+    TTL:
+      type:
+      - integer
+      - 'null'
+      minimum: 1
+      maximum: 86400
+      description: Seconds from commit. Null requests indefinite retention.
+    Payload:
+      type:
+      - string
+      - 'null'
+      maxLength: 4096
+      description: Opaque text. Null means absent or clears the previous value.
+    Acquire:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - ttl_seconds
+      - payload
+      properties:
+        key:
+          $ref: '#/components/schemas/Key'
+        ttl_seconds:
+          $ref: '#/components/schemas/TTL'
+        payload:
+          $ref: '#/components/schemas/Payload'
+    AcquireMany:
+      type: object
+      additionalProperties: false
+      required:
+      - keys
+      - ttl_seconds
+      - payload
+      properties:
+        keys:
+          type: array
+          items:
+            $ref: '#/components/schemas/Key'
+          minItems: 1
+          maxItems: 64
+          uniqueItems: true
+        ttl_seconds:
+          $ref: '#/components/schemas/TTL'
+        payload:
+          $ref: '#/components/schemas/Payload'
+    Declare:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - ttl_seconds
+      - payload
+      properties:
+        key:
+          $ref: '#/components/schemas/Key'
+        ttl_seconds:
+          $ref: '#/components/schemas/TTL'
+        payload:
+          $ref: '#/components/schemas/Payload'
+    Renew:
+      type: object
+      additionalProperties: false
+      required:
+      - ttl_seconds
+      properties:
+        ttl_seconds:
+          $ref: '#/components/schemas/TTL'
+    Update:
+      type: object
+      additionalProperties: false
+      required:
+      - payload
+      properties:
+        payload:
+          $ref: '#/components/schemas/Payload'
+    Observe:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      properties:
+        key:
+          $ref: '#/components/schemas/Key'
+    Record:
+      type: object
+      additionalProperties: false
+      required:
+      - record_id
+      - key
+      - kind
+      - created_at
+      - expires_at
+      - payload
+      properties:
+        record_id:
+          type: string
+          format: uuid
+        key:
+          $ref: '#/components/schemas/Key'
+        kind:
+          type: string
+          enum:
+          - exclusive
+          - activity
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        payload:
+          $ref: '#/components/schemas/Payload'
+    Grant:
+      type: object
+      additionalProperties: false
+      required:
+      - record
+      - ownership_token
+      properties:
+        record:
+          $ref: '#/components/schemas/Record'
+        ownership_token:
+          $ref: '#/components/schemas/Token'
+    Batch:
+      type: object
+      additionalProperties: false
+      required:
+      - grants
+      properties:
+        grants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Grant'
+          minItems: 1
+          maxItems: 64
+    Snapshot:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - revision
+      - records
+      properties:
+        key:
+          $ref: '#/components/schemas/Key'
+        revision:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/Record'
+    BatchRecovery:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - survivors
+      properties:
+        code:
+          type: string
+          const: replay_expired
+        survivors:
+          type: array
+          maxItems: 63
+          items:
+            $ref: '#/components/schemas/Grant'
+  responses:
+    invalid_request:
+      description: invalid_request
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: invalid_request
+    unauthorized:
+      description: unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: unauthorized
+    forbidden:
+      description: forbidden
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: forbidden
+    inactive_record:
+      description: inactive_record
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: inactive_record
+    conflict:
+      description: conflict
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: conflict
+    replay_expired:
+      description: replay_expired
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: replay_expired
+    request_mismatch:
+      description: request_mismatch
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: request_mismatch
+    rate_limited:
+      description: rate_limited
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: rate_limited
+    unavailable:
+      description: unavailable
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+            - code
+            properties:
+              code:
+                type: string
+                const: unavailable

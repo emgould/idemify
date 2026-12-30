@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/contacts/google.com/contact.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "account_id": "id1",
+        "contact_source_id": "id2"
+      },
+      "expected": "idemify:contacts/google.com/accounts/id1/contacts/id2"
+    },
+    {
+      "attributes": {
+        "account_id": "id1",
+        "contact_source_id": "99"
+      },
+      "expected": "idemify:contacts/google.com/accounts/id1/contacts/99"
+    },
+    {
+      "attributes": {
+        "contact_source_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "account_id": "",
+        "contact_source_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

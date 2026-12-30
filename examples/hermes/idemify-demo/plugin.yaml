@@ -1,0 +1,5 @@
+name: idemify-demo
+version: "0.1.0"
+description: Coordinate a synthetic Drive rename through Idemify.
+provides_tools:
+  - idemify_rename

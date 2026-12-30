@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/mail/microsoft.com/message.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "immutable_message_id": "id2"
+      },
+      "expected": "idemify:mail/microsoft.com/mailboxes/id1/messages/id2"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "immutable_message_id": "99"
+      },
+      "expected": "idemify:mail/microsoft.com/mailboxes/id1/messages/99"
+    },
+    {
+      "attributes": {
+        "immutable_message_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": "",
+        "immutable_message_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

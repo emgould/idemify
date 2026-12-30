@@ -1,0 +1,12 @@
+taxonomy: "contacts"
+provider: "google.com"
+node: "contact"
+description: "Saved CONTACT source record, not merged Person representation; source stability across merges pending."
+attributes:
+  account_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  contact_source_id:
+    description: "Authoritative contact source id as raw string, not a display name or alias."
+template: "idemify:contacts/google.com/accounts/{account_id}/contacts/{contact_source_id}"
+references:
+  - "https://developers.google.com/people/api/rest/v1/people"

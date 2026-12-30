@@ -1,0 +1,32 @@
+{
+  "definition": "registry/taxonomies/mail/google.com/conversation.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "thread_id": "id2"
+      },
+      "expected": "idemify:mail/google.com/mailboxes/id1/conversations/id2"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "id1",
+        "thread_id": "99"
+      },
+      "expected": "idemify:mail/google.com/mailboxes/id1/conversations/99"
+    },
+    {
+      "attributes": {
+        "thread_id": "id2"
+      },
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": "",
+        "thread_id": "id2"
+      },
+      "error": true
+    }
+  ]
+}

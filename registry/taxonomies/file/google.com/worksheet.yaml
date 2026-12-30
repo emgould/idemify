@@ -1,0 +1,12 @@
+taxonomy: "file"
+provider: "google.com"
+node: "worksheet"
+description: "Sheet within spreadsheet; sheetId as decimal string, not title."
+attributes:
+  file_id:
+    description: "Authoritative file id as raw string, not a display name or alias."
+  sheet_id:
+    description: "Authoritative sheet id as raw string, not a display name or alias."
+template: "idemify:file/google.com/worksheets/{file_id}/{sheet_id}"
+references:
+  - "https://developers.google.com/workspace/sheets/api/guides/concepts"

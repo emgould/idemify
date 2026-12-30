@@ -1,0 +1,10 @@
+taxonomy: "mail"
+provider: "google.com"
+node: "mailbox"
+description: "Gmail mailbox identified by the owning Google account, not me or email alias; account-to-mailbox mapping requires validation."
+attributes:
+  mailbox_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+template: "idemify:mail/google.com/mailboxes/{mailbox_id}"
+references:
+  - "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users/getProfile"

@@ -1,0 +1,27 @@
+{
+  "definition": "registry/taxonomies/mail/google.com/mailbox.yaml",
+  "cases": [
+    {
+      "attributes": {
+        "mailbox_id": "id1"
+      },
+      "expected": "idemify:mail/google.com/mailboxes/id1"
+    },
+    {
+      "attributes": {
+        "mailbox_id": "99"
+      },
+      "expected": "idemify:mail/google.com/mailboxes/99"
+    },
+    {
+      "attributes": {},
+      "error": true
+    },
+    {
+      "attributes": {
+        "mailbox_id": ""
+      },
+      "error": true
+    }
+  ]
+}

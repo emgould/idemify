@@ -1,0 +1,12 @@
+taxonomy: "contacts"
+provider: "google.com"
+node: "group"
+description: "Contact group using provider resource name, not display name."
+attributes:
+  account_id:
+    description: "Authoritative owning account/mailbox identity, agreed across connectors; unresolved if unavailable."
+  group_id:
+    description: "Authoritative group id as raw string, not a display name or alias."
+template: "idemify:contacts/google.com/accounts/{account_id}/groups/{group_id}"
+references:
+  - "https://developers.google.com/people/api/rest/v1/contactGroups"

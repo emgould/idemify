@@ -1,0 +1,13 @@
+taxonomy: "file"
+provider: "google.com"
+node: "item"
+description: "Drive file or folder including Docs, Sheets and Slides; shortcuts are distinct items, resolve target when acting on target."
+attributes:
+  file_id:
+    description: "Authoritative file id as raw string, not a display name or alias."
+template: "idemify:file/google.com/items/{file_id}"
+references:
+  - "https://developers.google.com/workspace/drive/api/guides/about-files"
+  - "https://developers.google.com/workspace/docs/api/concepts/document"
+  - "https://developers.google.com/workspace/sheets/api/guides/concepts"
+  - "https://developers.google.com/workspace/slides/api/guides/overview"

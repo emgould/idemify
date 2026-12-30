@@ -1,0 +1,52 @@
+[
+  {
+    "name": "valid",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": false
+  },
+  {
+    "name": "duplicate envelope",
+    "json": "{\"format\":\"bad\",\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  },
+  {
+    "name": "escaped duplicate",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonom\\u0079\":\"bad\",\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  },
+  {
+    "name": "duplicate nested",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"bad\",\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  },
+  {
+    "name": "unpaired high",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"\\ud800\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  },
+  {
+    "name": "unpaired low",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"\\udc00\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  },
+  {
+    "name": "valid surrogate pair",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"\\ud83d\\ude00\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": false
+  },
+  {
+    "name": "trailing",
+    "json": "{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}{}",
+    "error": true
+  },
+  {
+    "name": "BOM",
+    "json": "﻿{\"format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  },
+  {
+    "name": "wrong case envelope",
+    "json": "{\"Format\":\"idemify-registry-0.1\",\"definitions\":[{\"taxonomy\":\"test\",\"node\":\"item\",\"description\":\"Test\",\"attributes\":{\"id\":{\"description\":\"ID\"}},\"template\":\"idemify:test/{id}\"}]}",
+    "error": true
+  }
+]
