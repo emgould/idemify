@@ -9,8 +9,8 @@ use axum::{
     Json, Router,
 };
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
-use chrono::{Duration, Utc};
 use hmac::{Hmac, Mac};
+use jiff::{SignedDuration, Timestamp};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -74,7 +74,8 @@ fn err(code: u16) -> Reply {
 struct Lock {
     key: String,
     ttl_seconds: u32,
-    payload: Value,
+    #[serde(deserialize_with = "Option::<String>::deserialize")]
+    payload: Option<String>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -188,9 +189,11 @@ impl Gateway {
                     } else {
                         let id = Uuid::new_v4().to_string();
                         let owner = self.owner(retry, &id);
-                        let now = Utc::now();
+                        let now = Timestamp::now();
+                        let expires =
+                            now.checked_add(SignedDuration::from_secs(l.ttl_seconds.into()))?;
                         let lease = self.lease(l.ttl_seconds).await?;
-                        let record = json!({"record_id":id,"kind":"exclusive","key":l.key,"created_at":now.to_rfc3339(),"expires_at":(now+Duration::seconds(l.ttl_seconds.into())).to_rfc3339(),"payload":l.payload});
+                        let record = json!({"record_id":id,"kind":"exclusive","key":l.key,"created_at":now.to_string(),"expires_at":expires.to_string(),"payload":l.payload});
                         checks.extend([absent(&k), absent(&index(&id))]);
                         writes.push(put(&k, &json!({"record":record}), &lease));
                         writes.push(put(
@@ -250,6 +253,15 @@ async fn handle(State(g): State<Gateway>, uri: Uri, h: HeaderMap, body: Bytes) -
         .insert("cache-control", "no-store".parse().unwrap());
     r
 }
+// Only accept a single JSON object. Serde also accepts positional arrays for structs.
+fn decode<'a, T: Deserialize<'a>>(body: &'a [u8]) -> Result<T> {
+    ensure!(body.iter().find(|b| !b.is_ascii_whitespace()) == Some(&b'{'));
+    let mut decoder = serde_json::Deserializer::from_slice(body);
+    let request = T::deserialize(&mut decoder)?;
+    decoder.end()?;
+    Ok(request)
+}
+
 async fn dispatch(g: &Gateway, uri: &Uri, h: &HeaderMap, body: &[u8]) -> Reply {
     if !equal(
         field(h, "authorization").unwrap_or(""),
@@ -264,28 +276,31 @@ async fn dispatch(g: &Gateway, uri: &Uri, h: &HeaderMap, body: &[u8]) -> Reply {
     let retry = field(h, "idempotency-key").unwrap_or("");
     let content =
         field(h, "content-type").unwrap_or("").split(';').next() == Some("application/json");
+    if matches!(
+        path.as_slice(),
+        ["", "v0", "namespaces", _, "inspect" | "locks"]
+    ) && !content
+    {
+        return err(400);
+    }
     let op = match path.as_slice() {
         ["", "v0", "namespaces", _, "inspect"] => {
-            let Ok(q) = serde_json::from_slice::<Inspect>(body) else {
+            let Ok(q) = decode::<Inspect>(body) else {
                 return err(400);
             };
-            if !content || !(1..=2048).contains(&q.key.chars().count()) {
+            if !(1..=2048).contains(&q.key.chars().count()) {
                 return err(400);
             }
             Op::Inspect(q.key)
         }
         ["", "v0", "namespaces", _, "locks"] => {
-            let Ok(l) = serde_json::from_slice::<Lock>(body) else {
+            let Ok(l) = decode::<Lock>(body) else {
                 return err(400);
             };
-            if !content
-                || !valid(retry)
+            if !valid(retry)
                 || !(1..=86400).contains(&l.ttl_seconds)
                 || !(1..=2048).contains(&l.key.chars().count())
-                || !(l.payload.is_null()
-                    || l.payload
-                        .as_str()
-                        .is_some_and(|s| s.chars().count() <= 4096))
+                || l.payload.as_ref().is_some_and(|s| s.chars().count() > 4096)
             {
                 return err(400);
             }
@@ -337,4 +352,15 @@ async fn main() -> Result<()> {
     )
     .await?;
     Ok(())
+}
+
+#[test]
+fn request_objects_are_strict() {
+    assert!(decode::<Inspect>(br#" {"key":"a"} "#).is_ok());
+    assert!(decode::<Inspect>(br#"["a"]"#).is_err());
+    assert!(decode::<Inspect>(br#"{"key":"a","key":"b"}"#).is_err());
+    assert!(decode::<Inspect>(br#"{"key":"a"} {}"#).is_err());
+    assert!(decode::<Lock>(br#"{"key":"a","ttl_seconds":1,"payload":null}"#).is_ok());
+    assert!(decode::<Lock>(br#"{"key":"a","ttl_seconds":1}"#).is_err());
+    assert!(decode::<Lock>(br#"{"key":"a","ttl_seconds":1,"payload":{}}"#).is_err());
 }

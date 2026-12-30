@@ -1,20 +1,17 @@
 use super::*;
-use chrono::{DateTime, SecondsFormat, Utc};
 use hmac::{Hmac, Mac};
+use jiff::Timestamp;
 use rusqlite::{params, Connection, OptionalExtension, Transaction};
 
 type Snapshot = (String, String, Value);
 
 pub(super) struct Store {
-    pub(super) tokens: HashMap<String, String>,
     db: Connection,
     watchers: HashMap<(String, String), Vec<mpsc::Sender<Value>>>,
 }
 
 fn stamp(ms: i64) -> String {
-    DateTime::<Utc>::from_timestamp_millis(ms)
-        .unwrap()
-        .to_rfc3339_opts(SecondsFormat::Millis, true)
+    format!("{:.3}", Timestamp::from_millisecond(ms).unwrap())
 }
 
 // A secret, random retry key lets the caller recover a grant after a lost response.
@@ -28,13 +25,12 @@ fn owner(req: &Request, id: &str) -> String {
 }
 
 impl Store {
-    pub(super) fn open(tokens: HashMap<String, String>, path: &str) -> Result<Self> {
+    pub(super) fn open(path: &str) -> Result<Self> {
         ensure!(!path.is_empty() && path != ":memory:" && !path.starts_with("file:"));
         let db = Connection::open(path)?;
         // Hold the SQLite file exclusively for this process. Watchers are in memory.
         db.execute_batch(include_str!("schema.sql"))?;
         Ok(Self {
-            tokens,
             db,
             watchers: HashMap::new(),
         })
@@ -50,7 +46,7 @@ impl Store {
     }
 
     pub(super) fn expire(&mut self) -> Result<()> {
-        self.expire_at(Utc::now().timestamp_millis())
+        self.expire_at(Timestamp::now().as_millisecond())
     }
 
     fn expire_at(&mut self, now: i64) -> Result<()> {
@@ -88,7 +84,7 @@ impl Store {
     }
 
     pub(super) fn execute(&mut self, req: Request) -> Result<Output> {
-        let now = Utc::now().timestamp_millis();
+        let now = Timestamp::now().as_millisecond();
         self.expire_at(now)?;
         let tx = self.db.transaction()?;
         if req.retry.is_empty() {
@@ -293,4 +289,10 @@ fn mutate(tx: &Transaction, req: &Request, now: i64, changes: &mut Vec<Snapshot>
     };
     changes.push(changed(tx, &req.ns, &key)?);
     Ok(result)
+}
+
+#[test]
+fn timestamps_have_millisecond_precision() {
+    assert_eq!(stamp(0), "1970-01-01T00:00:00.000Z");
+    assert_eq!(stamp(1234), "1970-01-01T00:00:01.234Z");
 }

@@ -170,7 +170,12 @@ class Server(unittest.TestCase):
         self.assertEqual(self.inspect()["records"], [successor["record"]])
 
     def test_invalid_inputs_do_not_mutate(self):
-        for data in [create(ttl=0), create(ttl=86401), create(""), create("x"*2049),
+        self.call("locks", b"invalid", auth=SECOND, status=403)
+        self.call("inspect", [KEY], status=400)
+        self.call("inspect", b'{"key":"x"} {}', status=400)
+        self.call("lock-batches", dict(keys=list(map(str, range(65))), ttl_seconds=None, payload=None), status=400)
+        for data in [dict(create(), payload={}), create(ttl="1"), [KEY, None, None],
+                     create(ttl=0), create(ttl=86401), create(""), create("x"*2049),
                      dict(create(), extra=True), dict(create(), payload="x"*4097),
                      {"key": KEY, "payload": None}, {"key": KEY, "ttl_seconds": 1},
                      b'{"key":"a","key":"b","ttl_seconds":null,"payload":null}']:
